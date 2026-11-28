@@ -62,3 +62,8 @@ Meilleures accroches : « Ton streaming peut disparaître demain. Mon steelbook,
 | 2026-11-20 | 7j | ⚔️ Deux éditions The Film Vault, une seu | 25,0 | 442 | 4,56 | 2,8 | 15,8 | 8 | 0 | 0 | 0 |
 | 2026-11-26 | 24h | 🔔 Resident Evil en steelbook 4K édition  | 11,2 | 318 | 2,92 | 3,2 | 6,3 | 9 | 0 | 0 | 1 |
 | 2026-11-26 | 24h | 🎧 Unboxing ASMR : Rocky et Michael en st | 101,6 | 785 | 10,87 | 1,1 | 8,9 | 33 | 1 | 2 | 1 |
+| 2026-11-21 | 7j | 😭 Le steelbook que tu regrettes d’avoir  | 0,0 | 1415 | 11,76 | 33,4 | 20,5 | 21 | 4 | 2 | 5 |
+| 2026-11-22 | 7j | 🎬 Le détail qui manque à ton coin cinéma | 0,0 | 457 | 5,24 | 20,4 | 0,0 | 10 | 0 | 0 | 1 |
+| 2026-11-27 | 24h | 🔔 Jackie Chan dans le Bronx en steelbook | 11,2 | 361 | 2,88 | 2,6 | 0,0 | 14 | 0 | 3 | 0 |
+| 2026-11-27 | 24h | 🔔 Mystic River en steelbook 4K : précomm | 11,2 | 344 | 3,04 | 2,7 | 8,7 | 10 | 1 | 1 | 0 |
+| 2026-11-27 | 24h | ⚔️ Interstellar : Manta Lab ou WEET ? La | 23,2 | 417 | 4,79 | 2,0 | 7,2 | 11 | 0 | 3 | 1 |
