@@ -299,6 +299,14 @@
     "image": "images/steelbooks/mystic-river.webp"
   },
   {
+    "id": "sweeney-todd",
+    "date": "2026-12-31",
+    "titre": "Sweeney Todd",
+    "lien": "https://www.amazon.fr/dp/B0HTCGFHX5?tag=antho24kb-21",
+    "description": "Steelbook 4K + Blu-ray, un film de Tim Burton avec Johnny Depp.",
+    "image": "images/steelbooks/sweeney-todd.webp"
+  },
+  {
     "id": "jackie-chan-dans-le-bronx",
     "date": "2027-01-08",
     "titre": "Jackie Chan dans le Bronx",
