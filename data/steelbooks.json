@@ -307,6 +307,14 @@
     "image": "images/steelbooks/sweeney-todd.webp"
   },
   {
+    "id": "south-park",
+    "date": "2026-12-31",
+    "titre": "South Park : Bigger, Longer & Uncut",
+    "lien": "https://www.amazon.fr/dp/B0HTCDWF4Q?tag=antho24kb-21",
+    "description": "Steelbook 4K + Blu-ray.",
+    "image": "images/steelbooks/south-park.webp"
+  },
+  {
     "id": "jackie-chan-dans-le-bronx",
     "date": "2027-01-08",
     "titre": "Jackie Chan dans le Bronx",

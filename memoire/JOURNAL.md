@@ -23,3 +23,4 @@
 - 2026-11-15 — Antho : Die Hard 2 (58 minutes pour vivre) n'est pas sur Amazon → retiré du calendrier (JSON + steelbook.html). `feed.xml` (alerte du 8 nov.) laissé tel quel en attente de décision. À rouvrir si une édition française apparaît.
 - 2026-11-17 — Antho/Claude : nouvelle règle permanente, écran de conclusion « ABONNE-TOI » à la fin de chaque contenu TikTok (carrousels : dernière slide ; vidéos : séquence de fin 3,2 s) ; fichiers dans `charte/`, règle dans REGLES.md.
 - 2026-12-01 — Claude : alerte Sweeney Todd steelbook 4K (sortie 31/12/2026, date confirmée par Antho) : ALERTE-UNE (Heart of the Beast sorti du bloc de l'accueil, reste au calendrier), catalogue, feed.xml.
+- 2026-12-01 — Claude : alerte South Park Bigger, Longer & Uncut steelbook 4K (sortie 31/12/2026, date confirmée par Antho ; Amazon affiche 2027) : ALERTE-UNE (Resident Evil sorti du bloc de l'accueil, reste au calendrier), catalogue, feed.xml.
