@@ -70,3 +70,7 @@ Meilleures accroches : « Ton streaming peut disparaître demain. Mon steelbook,
 | 2026-11-23 | 7j | 🎬 Les 5 steelbooks 4K qui sortent cette  | 0,0 | 663 | 8,22 | 11,4 | 12,1 | 27 | 0 | 0 | 3 |
 | 2026-11-28 | 24h | 📺 OLED ou Mini LED : tu choisis quoi pou | 0,0 | 15439 | 10,84 | 23,1 | 2,3 | 103 | 7 | 63 | 26 |
 | 2026-11-29 | 24h | Bon plan du daron 🔥   Le Govee TV Backli | 0,0 | 683 | 4,44 | 10,9 | 0,0 | 4 | 1 | 2 | 1 |
+| 2026-11-24 | 7j | 🦇 Ma collection : la trilogie The Dark K | 96,4 | 2879 | 10,91 | 0,9 | 6,3 | 141 | 11 | 14 | 14 |
+| 2026-11-25 | 7j | 🔥 5 steelbooks 4K sortent aujourd'hui ·  | 0,0 | 460 | 4,05 | 6,3 | 4,3 | 14 | 0 | 0 | 0 |
+| 2026-11-30 | 24h | 🎄 6 films de Noël à revoir en famille ·  | 0,0 | 446 | 3,40 | 5,0 | 4,5 | 11 | 1 | 6 | 1 |
+| 2026-11-30 | 24h | 🎬 4 nouveaux Steelbooks le 2 décembre ·  | 0,0 | 545 | 6,08 | 14,8 | 11,0 | 18 | 0 | 0 | 3 |
