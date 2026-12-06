@@ -4,6 +4,23 @@ Sources : Windsor.ai (tiktok_organic, compte « Les Steelbook du Daron ») et Me
 
 ## Bilans hebdo
 
+### Semaine du 30 nov. au 6 déc. 2026 (relevé du 6 déc., 12h, Windsor ; durée « 0 » = carrousel)
+| Publication | Format | Vues | Temps moyen | Vu en entier | Com./1000 | Favoris | Abonnés |
+|---|---|---|---|---|---|---|---|
+| Unboxing ASMR Matrix (117 s) | Unboxing | 930 | 9,3 s | 0,1 % | 9,7 | 7 | 8 |
+| 4 nouveaux Steelbooks le 2 déc. | Sorties de la semaine | 582 | 6,0 s | 14,8 % | 10,3 | 0 | 3 |
+| Blu-ray 4K ou streaming 4K | Question du Daron | 510 | 15,0 s | 10,8 % | 11,8 | 1 | 1 |
+| 6 films de Noël en famille | Carrousel de Noël | 482 | 3,7 s | 5,6 % | 4,1 | 5 | 1 |
+| 5 films sous-cotés | Les 5 films du Daron | 409 | 6,6 s | 10,2 % | 7,3 | 4 | 0 |
+| 4 Steelbooks sortent aujourd'hui | Sortie du jour | 308 | 3,3 s | 5,2 % | 3,2 | 0 | 0 |
+| Michael Caine (21 s) | Actu | 301 | 5,4 s | 4,6 % | 10,0 | 0 | 0 |
+| Kubrick TASCHEN | Bon plan | 107 (publié le 6 déc., cumul partiel) | 3,4 s | 8,5 % | 0,0 | 0 | 0 |
+
+Semaine : 3 629 vues sur 8 publications (~454/publication) ; 30 commentaires (~8,3/1000 vues) ; 13 nouveaux abonnés. Metricool non consulté (Windsor complet). Pas de ligne le 3 déc. (jeudi) dans les données.
+Ce qui marche : l'unboxing ASMR Matrix (record vues et abonnés de la semaine) ; la Question du Daron Blu-ray 4K vs streaming (meilleur temps moyen : 15 s) ; Sorties de la semaine (14,8 % vus en entier).
+Ce qui ne marche pas : Sortie du jour et carrousel Noël (décrochage ~3 s, peu d'interaction) ; l'unboxing de 117 s est vu en entier à 0,1 %.
+À tester : accroche « différence concrète » (type Blu-ray vs streaming) sur d'autres sujets ; unboxings plus courts ou teasers de 20-30 s.
+
 ### Semaine du 9 au 15 nov. 2026 (relevé du 15 nov., 11h)
 | Publication | Format | Vues | Temps moyen | Vu en entier | Com./1000 | Favoris | Abonnés |
 |---|---|---|---|---|---|---|---|
