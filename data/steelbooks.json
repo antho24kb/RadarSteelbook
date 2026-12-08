@@ -326,8 +326,8 @@
     "id": "ginger-snaps",
     "date": "2027-01-20",
     "titre": "Ginger Snaps",
-    "lien": "https://www.amazon.fr/s?k=Ginger%20Snaps%204K%20steelbook&tag=antho24kb-21",
-    "description": "Steelbook 4K, sortie en France.",
+    "lien": "https://www.amazon.fr/dp/B0HNXL2SSZ?tag=antho24kb-21",
+    "description": "Steelbook 4K + Blu-ray, édition collector limitée.",
     "image": "images/steelbooks/ginger-snaps.webp"
   },
   {
@@ -425,6 +425,14 @@
     "lien": "https://www.amazon.fr/dp/B0HSQMVY2N?tag=antho24kb-21",
     "description": "Steelbook 4K + Blu-ray édition limitée.",
     "image": "images/steelbooks/heart-of-the-beast.webp"
+  },
+  {
+    "id": "exorciste-3",
+    "date": "2027-03-24",
+    "titre": "L'Exorciste III",
+    "lien": "https://www.amazon.fr/dp/B0HT1Z8S22?tag=antho24kb-21",
+    "description": "Steelbook 4K + Blu-ray, un film de William Peter Blatty.",
+    "image": "images/steelbooks/exorciste-3.webp"
   },
   {
     "id": "star-trek-original-collection",
