@@ -24,3 +24,5 @@
 - 2026-11-17 — Antho/Claude : nouvelle règle permanente, écran de conclusion « ABONNE-TOI » à la fin de chaque contenu TikTok (carrousels : dernière slide ; vidéos : séquence de fin 3,2 s) ; fichiers dans `charte/`, règle dans REGLES.md.
 - 2026-12-01 — Claude : alerte Sweeney Todd steelbook 4K (sortie 31/12/2026, date confirmée par Antho) : ALERTE-UNE (Heart of the Beast sorti du bloc de l'accueil, reste au calendrier), catalogue, feed.xml.
 - 2026-12-01 — Claude : alerte South Park Bigger, Longer & Uncut steelbook 4K (sortie 31/12/2026, date confirmée par Antho ; Amazon affiche 2027) : ALERTE-UNE (Resident Evil sorti du bloc de l'accueil, reste au calendrier), catalogue, feed.xml.
+- 2026-12-07 — Claude : alerte L'Exorciste III steelbook 4K (sortie 24/03/2027, date donnée par Antho) : ALERTE-UNE (Jackie Chan dans le Bronx sorti du bloc de l'accueil, reste au calendrier), catalogue, feed.xml.
+- 2026-12-08 — Claude : alerte Ginger Snaps steelbook 4K + Blu-ray (sortie 20/01/2027, date donnée par Antho) : ALERTE-UNE (Mystic River sorti du bloc, reste au calendrier), lien réel dans catalogue/calendrier, feed.xml.
