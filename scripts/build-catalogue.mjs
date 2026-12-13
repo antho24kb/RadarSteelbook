@@ -31,6 +31,10 @@ const hrefCatalogue = (lien) => attr(lien.includes("/s?k=") ? lien.replace(/%20/
 const anneePeriode = (e) => (e.periode ? e.periode.slice(0, 4) : "");
 const etiquetteDate = (e) => (e.statut_date === "annoncee" ? "Date annoncée" : e.statut_date === "a_confirmer" ? `Date à confirmer${e.periode ? " · " + e.periode : ""}` : "");
 const fnac = (e) => e.distribution === "fnac_exclusif";
+const etiquetteStock = (e) => ({
+  rupture: "Rupture de stock sur Amazon",
+  precommande_indisponible: "Précommande indisponible sur Amazon"
+})[e.stock_amazon];
 
 function groupes() {
   const g = [];
@@ -56,6 +60,7 @@ function zoneCatalogue() {
         `<h2>${txt(e.titre)}</h2>`,
         ...(e.description ? [`<p>${txt(e.description)}</p>`] : []),
         ...(e.date && e.statut_date === "annoncee" ? [`<p class="statut">Date annoncée</p>`] : []),
+        ...(etiquetteStock(e) ? [`<p class="stock-amazon">${txt(etiquetteStock(e))}</p>`] : []),
         fnac(e) ? `<p class="excl">Exclusivité Fnac</p>` : `<a class="btn" href="${hrefCatalogue(e.lien)}" rel="sponsored nofollow noopener">Voir sur Amazon</a>`,
         `</section>`
       );
@@ -77,7 +82,7 @@ function zoneHub() {
       const vig = e.image ? `<img class="vig" src="${attr(e.image)}" alt="" width="54" height="54" loading="lazy" decoding="async">` : `<span class="vig"></span>`;
       out.push(
         `<div class="sb" data-id="${attr(e.id)}"><div class="jour">${jour}</div>${vig}` +
-        `<div class="txt"><div class="titre">${txt(e.titre)}</div><div class="date">${dateTxt}</div>${lab ? `<div class="statut">${txt(lab)}</div>` : ""}</div>` +
+        `<div class="txt"><div class="titre">${txt(e.titre)}</div><div class="date">${dateTxt}</div>${lab ? `<div class="statut">${txt(lab)}</div>` : ""}${etiquetteStock(e) ? `<p class="stock-amazon">${txt(etiquetteStock(e))}</p>` : ""}</div>` +
         (fnac(e) ? `<span class="excl">Exclusivité Fnac</span></div>` : `<a class="bouton" target="_blank" rel="noopener sponsored" href="${attr(e.lien)}">Voir sur Amazon</a></div>`)
       );
     }
