@@ -165,6 +165,7 @@
     <button type="button" data-f="dispo" aria-pressed="false">Déjà sortis</button>
   </div>
   <div id="liste"><!-- CATALOGUE-AUTO:DEBUT : zone générée depuis data/steelbooks.json par scripts/build-catalogue.mjs. Ne pas modifier à la main. -->
+<template data-version-catalogue="567b8896c9b9"></template>
 <details class="mois-bloc" open>
 <summary><span class="nom">novembre 2026</span><span class="nb">21 sorties</span></summary>
 <div class="sb" data-id="supergirl"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/supergirl.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Supergirl</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H6XNWTVQ?tag=antho24kb-21">Voir sur Amazon</a></div>
@@ -471,7 +472,9 @@ function afficher(mode) {
 async function chargerSteelbooks() {
   liste.innerHTML = '<p class="vide">Chargement du calendrier…</p>';
   try {
-    const reponse = await fetch("data/steelbooks.json");
+    const version = liste.querySelector("[data-version-catalogue]")?.dataset.versionCatalogue;
+    const urlCatalogue = version ? "data/steelbooks.json?v=" + version : "data/steelbooks.json";
+    const reponse = await fetch(urlCatalogue);
     if (!reponse.ok) throw new Error("Chargement impossible : " + reponse.status);
     const donnees = await reponse.json();
     if (!Array.isArray(donnees)) throw new Error("Le catalogue doit être une liste.");

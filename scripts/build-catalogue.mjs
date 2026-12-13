@@ -5,6 +5,7 @@
 // Tout ce qui est hors des marqueurs (bloc ALERTE-UNE, en-têtes, pied de page, scripts) n'est jamais touché.
 // Après génération, lancer : node scripts/sync-hub.mjs (radar-steelbook.html doit rester une copie exacte d'index.html).
 // Avec --check : ne modifie rien, échoue si un fichier n'est pas à jour.
+import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 
 const CHECK = process.argv.includes("--check");
@@ -15,7 +16,9 @@ const NOTE = " : zone générée depuis data/steelbooks.json par scripts/build-c
 const MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 const MOIS_COURT = ["janv", "févr", "mars", "avr", "mai", "juin", "juil", "août", "sept", "oct", "nov", "déc"];
 
-const entries = JSON.parse(await readFile(new URL("../data/steelbooks.json", import.meta.url), "utf8"));
+const catalogue = await readFile(new URL("../data/steelbooks.json", import.meta.url), "utf8");
+const versionCatalogue = createHash("sha256").update(catalogue).digest("hex").slice(0, 12);
+const entries = JSON.parse(catalogue);
 if (!Array.isArray(entries) || !entries.length) { console.error("Erreur : data/steelbooks.json est vide ou invalide."); process.exit(1); }
 // Trois rendus de date : confirmee (ou statut absent) = date normale ; annoncee = date + « Date annoncée » ; a_confirmer (date null) = « Date à confirmer · période ».
 // Les produits à date null sont placés en dernier groupe. Tri stable : le résultat ne dépend ni de la date du jour ni de l'ordre d'exécution.
@@ -70,7 +73,7 @@ function zoneCatalogue() {
 }
 
 function zoneHub() {
-  const out = [];
+  const out = [`<template data-version-catalogue="${versionCatalogue}"></template>`];
   for (const g of groupes()) {
     const n = g.items.length;
     out.push(`<details class="mois-bloc" open>`, `<summary><span class="nom">${nomGroupe(g.cle)}</span><span class="nb">${n} ${n > 1 ? "sorties" : "sortie"}</span></summary>`);
