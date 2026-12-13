@@ -44,6 +44,22 @@ Ce qui marche : questions sur l'installation perso (télé, streaming) = record 
 Ce qui ne marche pas : vidéos 40-60 s (décrochage vers 4-8 s, <2 % vues complètes) ; débat et alertes (décrochage 3-4 s) ; sortie du jour (presque 0 commentaire).
 Meilleures accroches : « Ton streaming peut disparaître demain. Mon steelbook, non. » ; « Tes Steelbooks 4K, tu les regardes sur quelle télé ? »
 
+### Semaine du 7 au 13 déc. 2026 (relevé du 13 déc., 12h, Metricool uniquement ; Windsor indisponible : lectures suspendues, plan gratuit limité à 1 compte pour 7 connectés ; durée « 0 » = carrousel)
+| Publication | Format | Vues | Likes | Commentaires | Partages | Temps moyen | Vu en entier |
+|---|---|---|---|---|---|---|---|
+| Unboxing ASMR Premier Contact Manta Lab (109 s) | Unboxing | 1 266 | 52 | 20 | 1 | n.d. | n.d. |
+| Anneaux de Pouvoir + Princesse Mononoké | Sorties de la semaine | 534 | 11 | 0 | 0 | n.d. | n.d. |
+| Anneaux de Pouvoir saisons 1 et 2 | Sortie du jour | 422 | 9 | 2 | 0 | n.d. | n.d. |
+| L'Exorciste III (alerte, 11 s) | Alerte précommande | 362 | 4 | 0 | 0 | n.d. | n.d. |
+| Quels steelbooks pour Noël ? | Question du Daron | 323 | 2 | 6 | 0 | n.d. | n.d. |
+| Ginger Snaps (alerte, 11 s) | Alerte précommande | 300 | 5 | 0 | 0 | n.d. | n.d. |
+| 3 Blu-ray 4K (Gladiator, Incorruptibles, Retour vers le futur) | Bon plan | 125 | 3 | 3 | 0 | n.d. | n.d. |
+
+Semaine : 7 publications, 3 332 vues (~476/publication ; 30 nov.–6 déc. : 6 publications, 3 221 vues) ; 31 commentaires (~9,3/1000 vues).
+Ce qui marche : l'unboxing ASMR reste premier (38 % des vues, 20 commentaires) ; la question de Noël génère des commentaires malgré peu de vues.
+Ce qui ne marche pas : le Bon plan du vendredi (125 vues, relevé après 18 h seulement) ; les alertes restent à ~300-360 vues.
+Non disponible : temps moyen, vue en entier, abonnés gagnés par vidéo (Windsor indisponible).
+
 ## Relevés (24h / 7j, ajoutés chaque soir par la tâche silencieuse)
 | Date publication | Jalon | Légende | Durée s | Vues | Temps moyen s | Vu en entier % | Com./1000 | Likes | Partages | Favoris | Abonnés |
 |---|---|---|---|---|---|---|---|---|---|---|---|
