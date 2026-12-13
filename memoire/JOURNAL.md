@@ -26,3 +26,5 @@
 - 2026-12-01 — Claude : alerte South Park Bigger, Longer & Uncut steelbook 4K (sortie 31/12/2026, date confirmée par Antho ; Amazon affiche 2027) : ALERTE-UNE (Resident Evil sorti du bloc de l'accueil, reste au calendrier), catalogue, feed.xml.
 - 2026-12-07 — Claude : alerte L'Exorciste III steelbook 4K (sortie 24/03/2027, date donnée par Antho) : ALERTE-UNE (Jackie Chan dans le Bronx sorti du bloc de l'accueil, reste au calendrier), catalogue, feed.xml.
 - 2026-12-08 — Claude : alerte Ginger Snaps steelbook 4K + Blu-ray (sortie 20/01/2027, date donnée par Antho) : ALERTE-UNE (Mystic River sorti du bloc, reste au calendrier), lien réel dans catalogue/calendrier, feed.xml.
+
+- 2026-12-13 — ChatGPT : ajout de Narnia au calendrier du 16 décembre, liens Amazon directs pour Spider-Man : Brand New Day (steelbook B) et La Fin d’Oak Street, et ajout du Quiz Disney et de l’édition MinaLima aux Bons plans du Daron (tag antho24kb-21).
