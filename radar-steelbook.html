@@ -49,7 +49,8 @@
   .carte-daron .bouton{margin-top:auto}
   .carte-daron a.bouton,.bon-plan-contenu a.bouton{display:inline-flex;align-items:center;gap:3px;min-height:44px;padding:8px;font-size:11px;letter-spacing:0;white-space:normal}
   .bon-plan>.titre-section{margin-top:20px}
-  .bon-plan-contenu{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center;gap:12px;background:var(--papier);border:1px solid var(--encre);padding:10px}
+  .bon-plan-contenu{background:var(--papier);border:1px solid var(--encre);padding:10px}
+  .bon-plan-contenu.avec-image{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center;gap:12px}
   .bon-plan-contenu img{width:82px;height:96px;object-fit:contain}
   .bon-plan-contenu p{margin:4px 0 8px;font-size:13px;color:var(--gris)}
   .archives{margin-top:20px;border:1px solid var(--encre);padding:0 12px;background:var(--papier)}
@@ -134,14 +135,14 @@
   <h1>Radar Steelbook</h1>
   <p>Les sorties Steelbook 4K en France, les précommandes et les bons plans ciné du Daron.</p>
   <nav class="raccourcis" aria-label="Accès rapides">
-    <a class="bouton" href="#vu-sur-le-daron">Sorties de la semaine</a>
+    <a class="bouton" href="#vu-sur-le-daron">Sorties récentes</a>
     <a class="bouton secondaire" href="#bons-plans-titre">Bons plans ciné</a>
   </nav>
 </header>
 <main>
   <section class="vedettes" data-amazon-placement="vu_sur_le_daron" aria-labelledby="titre-vu">
     <div class="rubrique" id="vu-sur-le-daron">
-      <h2 id="titre-vu">Vu sur Le Daron</h2>
+      <h2 id="titre-vu">Sorties récentes</h2>
       <span class="affiliation">Liens affiliés Amazon</span>
     </div>
     <div id="selection-daron" class="selection-daron">
@@ -320,12 +321,10 @@
 /* Source unique : data/steelbooks.json. Après modification : node scripts/build-catalogue.mjs puis node scripts/sync-hub.mjs.
    Le calendrier est aussi présent en HTML statique dans #liste (lisible sans JavaScript) ; ce script le remplace par la vue filtrée. */
 let STEELBOOKS = [];
-// Sélection du dernier carrousel « Sorties de la semaine ». Les fiches et leurs liens viennent du catalogue.
-const VUS_SUR_LE_DARON = [
-  "spider-man-brand-new-day-steelbook-b",
-  "le-monde-de-narnia-chapitre-1",
-  "la-fin-doak-street",
-  "piege-de-cristal"
+// Les fiches et leurs liens viennent du catalogue.
+const SORTIES_EN_VEDETTE = [
+  "le-seigneur-des-anneaux-les-anneaux-de-pouvoir-saison-1",
+  "princesse-mononoke"
 ];
 const dateCourte = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "Europe/Paris" });
 
@@ -340,9 +339,9 @@ function boutonAmazon(lien, titre, texte = "Voir sur Amazon") {
   return bouton;
 }
 
-function afficherVusSurLeDaron() {
+function afficherSortiesEnVedette() {
   const index = new Map(STEELBOOKS.map(item => [item.id, item]));
-  const selection = VUS_SUR_LE_DARON.map(id => index.get(id)).filter(item => item?.lien && item.distribution !== "fnac_exclusif");
+  const selection = SORTIES_EN_VEDETTE.map(id => index.get(id)).filter(item => item?.lien && item.distribution !== "fnac_exclusif");
   const cartes = selection.map(item => {
     const carte = document.createElement("article");
     carte.className = "carte-daron";
@@ -460,7 +459,7 @@ async function chargerSteelbooks() {
     const donnees = await reponse.json();
     if (!Array.isArray(donnees)) throw new Error("Le catalogue doit être une liste.");
     STEELBOOKS = donnees;
-    afficherVusSurLeDaron();
+    afficherSortiesEnVedette();
     afficher("avenir");
   } catch (erreur) {
     console.error("Impossible de charger le catalogue des steelbooks.", erreur);
@@ -509,7 +508,8 @@ chargerSteelbooks();
 const BONS_PLANS = [
   {id:"quiz-disney",date:"2026-12-20",titre:"Quiz Disney (Winning Moves, 500 questions)",lien:"https://www.amazon.fr/dp/B01CE7N67K?tag=antho24kb-21",
    image:"images/bons-plans/quiz-disney.webp",description:"Un quiz sur les classiques Disney à jouer en famille dès 8 ans."},
-  {date:"2026-12-13",titre:"Harry Potter à l’école des sorciers (édition illustrée MinaLima)",lien:"https://www.amazon.fr/dp/2075145938?tag=antho24kb-21"},
+  {id:"harry-potter-minalima",date:"2026-12-13",titre:"Harry Potter à l’école des sorciers (édition illustrée MinaLima)",lien:"https://www.amazon.fr/dp/2075145938?tag=antho24kb-21",
+   description:"Le premier tome de la saga, illustré par MinaLima."},
   {date:"2026-12-11",titre:"Gladiator (Blu-ray 4K)",lien:"https://www.amazon.fr/dp/B0BHT9LK6R?tag=antho24kb-21"},
   {date:"2026-12-11",titre:"Les Incorruptibles (Blu-ray 4K)",lien:"https://www.amazon.fr/dp/B0BHN2XXJD?tag=antho24kb-21"},
   {date:"2026-12-11",titre:"Retour vers le futur (Blu-ray 4K)",lien:"https://www.amazon.fr/dp/B0BMPVL35T?tag=antho24kb-21"},
@@ -522,29 +522,33 @@ const BONS_PLANS = [
   {date:"2026-11-10",titre:"Machine à pop-corn",lien:"https://www.amazon.fr/dp/B0D47X76VC/ref=cm_sw_r_as_gl_api_gl_i_XPBF3QF9RQGM9TBPXFQK?linkCode=ml1&tag=antho24kb-21&linkId=815a611be91badcdb22dd7c36486b05a&gaOptInStatus=true"},
   {date:"2026-11-09",titre:"The Art of Cinematic Storytelling",lien:"https://www.amazon.fr/dp/0190054336/ref=cm_sw_r_as_gl_api_gl_i_26T4R6NGX3VS0NRKKPS5?linkCode=ml1&tag=antho24kb-21&linkId=22715e7d7ecf73a08754c076ff460906&gaOptInStatus=true"}
 ];
-const BON_PLAN_VEDETTE = "quiz-disney";
-const bonPlan = BONS_PLANS.find(item => item.id === BON_PLAN_VEDETTE);
+const bonsPlansPublies = BONS_PLANS.filter(item => item.date <= aujourdhui);
+const bonPlan = bonsPlansPublies.find(item => item.description);
 if (bonPlan) {
   const carte = document.createElement("article");
   carte.className = "bon-plan-contenu";
   carte.dataset.id = bonPlan.id;
-  const image = document.createElement("img");
-  image.src = bonPlan.image;
-  image.alt = "";
-  image.width = 82;
-  image.height = 96;
+  if (bonPlan.image) {
+    carte.classList.add("avec-image");
+    const image = document.createElement("img");
+    image.src = bonPlan.image;
+    image.alt = "";
+    image.width = 82;
+    image.height = 96;
+    carte.append(image);
+  }
   const texte = document.createElement("div");
   const titre = document.createElement("h3");
   titre.textContent = bonPlan.titre;
   const description = document.createElement("p");
   description.textContent = bonPlan.description;
   texte.append(titre, description, boutonAmazon(bonPlan.lien, bonPlan.titre));
-  carte.append(image, texte);
+  carte.append(texte);
   document.getElementById("bon-plan-vedette").replaceChildren(carte);
 }
 
 const listeBonsPlans = document.getElementById("bons-plans");
-const archivesBonsPlans = BONS_PLANS.filter(item => item !== bonPlan);
+const archivesBonsPlans = bonsPlansPublies.filter(item => item !== bonPlan);
 for (const item of archivesBonsPlans) {
   const carte = document.createElement("div");
   carte.className = "sb";
