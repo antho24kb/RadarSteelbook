@@ -78,7 +78,7 @@ function zoneHub() {
       out.push(
         `<div class="sb" data-id="${attr(e.id)}"><div class="jour">${jour}</div>${vig}` +
         `<div class="txt"><div class="titre">${txt(e.titre)}</div><div class="date">${dateTxt}</div>${lab ? `<div class="statut">${txt(lab)}</div>` : ""}</div>` +
-        (fnac(e) ? `<span class="excl">Exclusivité Fnac</span></div>` : `<a class="bouton" target="_blank" rel="noopener sponsored" href="${attr(e.lien)}">Amazon</a></div>`)
+        (fnac(e) ? `<span class="excl">Exclusivité Fnac</span></div>` : `<a class="bouton" target="_blank" rel="noopener sponsored" href="${attr(e.lien)}">Voir sur Amazon</a></div>`)
       );
     }
     out.push(`</details>`);
