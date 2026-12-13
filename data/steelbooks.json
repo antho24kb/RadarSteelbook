@@ -238,7 +238,7 @@
     "id": "spider-man-brand-new-day-steelbook-b",
     "date": "2026-12-16",
     "titre": "Spider-Man : Brand New Day (steelbook B)",
-    "lien": "https://www.amazon.fr/s?k=Spider-Man%20Brand%20New%20Day%204K%20steelbook&tag=antho24kb-21",
+    "lien": "https://www.amazon.fr/dp/B0HLH6KH3L?tag=antho24kb-21",
     "description": "Steelbook 4K, sortie en France.",
     "image": "images/steelbooks/spider-man-brand-new-day-steelbook-b.webp"
   },
@@ -246,7 +246,7 @@
     "id": "la-fin-doak-street",
     "date": "2026-12-16",
     "titre": "La Fin d'Oak Street",
-    "lien": "https://www.amazon.fr/s?k=La%20Fin%20d%20Oak%20Street%204K%20steelbook&tag=antho24kb-21",
+    "lien": "https://www.amazon.fr/dp/B0HDW4PBWX?tag=antho24kb-21",
     "description": "Steelbook 4K, sortie en France.",
     "image": "images/steelbooks/la-fin-doak-street.webp"
   },
@@ -257,6 +257,14 @@
     "lien": "https://www.amazon.fr/dp/B0HN5W8K7P/ref=cm_sw_r_as_gl_api_gl_i_1XA8R44XYKG4RJ5J9PJZ?linkCode=ml1&tag=antho24kb-21&linkId=aae3af2607a15a44ab3953318276a4b1&gaOptInStatus=true",
     "description": "Steelbook 4K, sortie en France.",
     "image": "images/steelbooks/piege-de-cristal.webp"
+  },
+  {
+    "id": "le-monde-de-narnia-chapitre-1",
+    "date": "2026-12-16",
+    "titre": "Le Monde de Narnia : Chapitre 1",
+    "lien": "https://www.amazon.fr/dp/B0HNXQWW96?tag=antho24kb-21",
+    "description": "Le Lion, la Sorcière blanche et l’Armoire magique, en Steelbook 4K UHD + Blu-ray.",
+    "image": "images/steelbooks/le-monde-de-narnia-chapitre-1.webp"
   },
   {
     "id": "terminator",
