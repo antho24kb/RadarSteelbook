@@ -37,7 +37,8 @@
     "titre": "Retour vers le futur (trilogie)",
     "lien": "https://www.amazon.fr/dp/B0HFYLDLSW?tag=antho24kb-21",
     "description": "Boîtier Flux Capacitor.",
-    "image": "images/steelbooks/retour-vers-le-futur-trilogie.webp"
+    "image": "images/steelbooks/retour-vers-le-futur-trilogie.webp",
+    "stock_amazon": "rupture"
   },
   {
     "id": "game-of-thrones-coffret-8-steelbooks",
@@ -101,7 +102,8 @@
     "titre": "L'Odyssée",
     "lien": "https://www.amazon.fr/dp/B0HMY41Z9K?tag=antho24kb-21",
     "description": "Le nouveau film de Christopher Nolan.",
-    "image": "images/steelbooks/lodyssee.webp"
+    "image": "images/steelbooks/lodyssee.webp",
+    "stock_amazon": "rupture"
   },
   {
     "id": "les-ailes-de-lenfer",
@@ -157,7 +159,8 @@
     "titre": "Benjamin Gates et le trésor des templiers",
     "lien": "https://www.amazon.fr/dp/B0HLHB1445?tag=antho24kb-21",
     "description": "Avec Nicolas Cage, en steelbook 4K.",
-    "image": "images/steelbooks/benjamin-gates-et-le-tresor-des-templiers.webp"
+    "image": "images/steelbooks/benjamin-gates-et-le-tresor-des-templiers.webp",
+    "stock_amazon": "rupture"
   },
   {
     "id": "projet-derniere-chance",
@@ -165,7 +168,8 @@
     "titre": "Projet Dernière Chance",
     "lien": "https://www.amazon.fr/dp/B0H72H4JMK?tag=antho24kb-21",
     "description": "Avec Ryan Gosling, en steelbook 4K.",
-    "image": "images/steelbooks/projet-derniere-chance.webp"
+    "image": "images/steelbooks/projet-derniere-chance.webp",
+    "stock_amazon": "rupture"
   },
   {
     "id": "loeuf-de-lange-steelbook-4k",
@@ -221,10 +225,17 @@
   {
     "id": "le-seigneur-des-anneaux-les-anneaux-de-pouvoir-saison-1",
     "date": "2026-12-09",
-    "titre": "Le Seigneur des anneaux : Les Anneaux de Pouvoir, saisons 1 à 4",
+    "titre": "Le Seigneur des anneaux : Les Anneaux de Pouvoir, saison 1",
     "lien": "https://www.amazon.fr/dp/B0HJFFZ7RN?tag=antho24kb-21",
     "description": "Steelbook 4K, sortie en France.",
     "image": "images/steelbooks/le-seigneur-des-anneaux-les-anneaux-de-pouvoir-saison-1.webp"
+  },
+  {
+    "id": "le-seigneur-des-anneaux-les-anneaux-de-pouvoir-saison-2",
+    "date": "2026-12-09",
+    "titre": "Le Seigneur des anneaux : Les Anneaux de Pouvoir, saison 2",
+    "lien": "https://www.amazon.fr/dp/B0HJFCQJ46?tag=antho24kb-21",
+    "description": "Édition limitée française en Steelbook, 4 disques 4K UHD et cartes collector."
   },
   {
     "id": "princesse-mononoke",
@@ -248,7 +259,8 @@
     "titre": "La Fin d'Oak Street",
     "lien": "https://www.amazon.fr/dp/B0HDW4PBWX?tag=antho24kb-21",
     "description": "Steelbook 4K, sortie en France.",
-    "image": "images/steelbooks/la-fin-doak-street.webp"
+    "image": "images/steelbooks/la-fin-doak-street.webp",
+    "stock_amazon": "precommande_indisponible"
   },
   {
     "id": "piege-de-cristal",
