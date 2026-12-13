@@ -23,24 +23,46 @@
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   html{background:var(--acier)}
-  body{margin:0;color:var(--encre);font-family:Archivo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:500;line-height:1.45;background:var(--acier);counter-reset:sec}
+  body{margin:0;color:var(--encre);font-family:Archivo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:500;line-height:1.45;background:var(--acier)}
   .bandeau{background:var(--encre);color:#fff;display:flex;justify-content:space-between;gap:12px;padding:9px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-  .menu{display:flex;gap:18px;align-items:center;padding:11px 16px;border-bottom:2px solid var(--encre);font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;overflow:hidden;white-space:nowrap}
-  .menu a{color:var(--encre);text-decoration:none}.menu .ext{margin-left:auto;background:var(--encre);color:#fff;padding:6px 9px}
   html{scroll-behavior:smooth}
   .bandeau b{font-family:var(--noir);font-weight:400;letter-spacing:.02em}
   .bandeau span:last-child{color:#9aa4ad}
-  header,main{max-width:640px;margin:0 auto;padding-left:16px;padding-right:16px}
-  header{padding-top:30px;padding-bottom:6px}
-  h1{margin:0;font-family:var(--noir);font-weight:400;font-size:clamp(40px,13vw,88px);line-height:.88;letter-spacing:-.025em;text-transform:uppercase}
-  header p{margin:16px 0 0;font-size:17px;max-width:30em}
-  .chiffres{margin:16px 0 0;padding:10px 0;border-top:2px solid var(--encre);border-bottom:2px solid var(--encre);display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
-  .chiffres b{font-weight:600;color:var(--bleu)}
+  header,main{max-width:780px;margin:0 auto;padding-inline:16px}
+  header{padding-block:22px 4px}
+  h1{margin:0;font:400 clamp(36px,9vw,66px)/.95 var(--noir);letter-spacing:-.03em;text-transform:uppercase}
+  header p{margin:10px 0 0;font-size:16px;max-width:36em}
+  .raccourcis{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .raccourcis a.bouton{min-height:44px;display:inline-flex;align-items:center;padding:9px 11px;font-size:12px;letter-spacing:.015em}
+  .raccourcis a.bouton::after{content:none}
+  a.bouton.secondaire{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 2px var(--encre)}
+  .rubrique{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 12px;border-top:4px solid var(--encre);margin:18px 0 12px;padding-top:10px}
+  .rubrique h2{margin:0;font:400 clamp(20px,5vw,25px)/1.1 var(--noir);text-transform:uppercase}
+  .affiliation{font:400 11px/1.3 var(--mono);color:var(--gris)}
+  .selection-daron{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .selection-daron>.vide{grid-column:1/-1;margin:0}
+  .carte-daron{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;background:var(--papier);border:1px solid var(--encre);padding:10px}
+  .carte-daron .visuel-daron{display:grid;place-items:center;width:100%;height:86px;background:#dfe4ea;overflow:hidden}
+  .carte-daron img{width:100%;height:86px;object-fit:contain}
+  .carte-daron h3,.bon-plan-contenu h3{margin:0;font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+  .carte-daron p{margin:0;font:400 11px/1.25 var(--mono);color:var(--gris)}
+  .carte-daron .bouton{margin-top:auto}
+  .carte-daron a.bouton,.bon-plan-contenu a.bouton{display:inline-flex;align-items:center;gap:3px;min-height:44px;padding:8px;font-size:11px;letter-spacing:0;white-space:normal}
+  .bon-plan>.titre-section{margin-top:20px}
+  .bon-plan-contenu{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center;gap:12px;background:var(--papier);border:1px solid var(--encre);padding:10px}
+  .bon-plan-contenu img{width:82px;height:96px;object-fit:contain}
+  .bon-plan-contenu p{margin:4px 0 8px;font-size:13px;color:var(--gris)}
+  .archives{margin-top:20px;border:1px solid var(--encre);padding:0 12px;background:var(--papier)}
+  .archives summary{cursor:pointer;padding:12px 0;font-size:14px;font-weight:700}
+  @media(min-width:680px){
+    header{padding-top:27px}
+    .selection-daron{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .carte-daron .visuel-daron,.carte-daron img{height:112px}
+  }
   .titre-section{display:flex;align-items:baseline;gap:10px;margin:34px 0 12px;padding-top:8px;border-top:4px solid var(--encre);font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-  .titre-section::before{counter-increment:sec;content:"0" counter(sec);color:var(--bleu)}
   a.bouton,button.bouton{display:inline-block;background:var(--encre);color:#fff;text-decoration:none;border:0;border-radius:0;padding:11px 15px;font-family:Archivo,Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
   a.bouton::after,button.bouton::after{content:" \2192"}
-  a.bouton:active,button.bouton:active{background:var(--bleu)}
+  a.bouton:active,button.bouton:active{background:var(--bleu);color:#fff}
   .une{position:relative;background:var(--papier);border:2px solid var(--encre);padding:14px 14px 0}
   .une::before{content:"NOUVEAU";position:absolute;top:-13px;right:12px;transform:rotate(-4deg);background:var(--orange);color:var(--encre);border:2px solid var(--encre);padding:2px 9px;font-family:var(--noir);font-size:13px;letter-spacing:.04em}
   .une .label{display:none}
@@ -85,19 +107,17 @@
   .sb .txt{flex:1;min-width:0}
   .sb .titre{font-weight:700;font-size:15px;line-height:1.25}
   .sb .date{display:none}
+  .sb.passe .date{display:block;color:var(--gris);font:400 11px/1.3 var(--mono);margin-top:3px}
   .sb .statut{font-family:var(--mono);font-size:11px;color:var(--gris);margin-top:3px}
   .sb .excl{flex:none;font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);border:2px solid var(--gris);padding:6px 9px;text-align:center;line-height:1.25;max-width:122px}
-  .sb a.bouton{padding:9px 11px;font-size:12px}
+  .sb a.bouton{padding:9px 10px;font-size:11px;letter-spacing:0;text-align:center;white-space:normal;max-width:115px}
   .sb.passe .titre,.sb.passe .jour b{color:var(--gris)}
-  .dispo{flex:none;font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--bleu);border:2px solid var(--bleu);padding:6px 9px;white-space:nowrap}
-  .dispo::before{content:"\2713 "}
-  a.dispo{text-decoration:none;cursor:pointer;text-align:center;line-height:1.25;max-width:122px;white-space:normal}
   .vide{font-family:var(--mono);font-size:13px;padding:18px 0}
   .vide{border:2px dashed var(--encre);padding:16px 14px;font-family:var(--mono);font-size:12px;color:var(--gris)}
-  footer{max-width:640px;margin:34px auto 0;padding:14px 16px 46px;border-top:4px solid var(--encre);font-family:var(--mono);font-size:11px;color:var(--gris);line-height:1.6}
+  footer{max-width:780px;margin:34px auto 0;padding:14px 16px 46px;border-top:4px solid var(--encre);font-family:var(--mono);font-size:11px;color:var(--gris);line-height:1.6}
   @media(max-width:380px){.une .al img{width:50px}.sb .vig{width:44px;height:44px}.sb a.bouton{padding:8px 9px}}
 </style>
-<noscript><style>.filtres,.chiffres span:first-child{display:none}</style></noscript>
+<noscript><style>.filtres{display:none}</style></noscript>
 <link rel="alternate" type="application/rss+xml" title="Alertes steelbook" href="feed.xml">
 <script data-goatcounter="https://radarsteelbook.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F6GG3ZWCWC"></script>
@@ -110,13 +130,115 @@
 </head>
 <body>
 <div class="bandeau"><span><b>4K ULTRA HD</b> + BLU-RAY</span><span>Sorties France</span></div>
-<nav class="menu" aria-label="Menu"><a href="#calendrier">Calendrier</a><a href="#bons-plans-titre">Bons plans</a><a class="ext" href="https://monbonecran.fr/" target="_blank" rel="noopener">Mon Bon Écran ↗</a></nav>
 <header>
-  <h1>Radar<br>Steelbook</h1>
-  <p>Toutes les sorties de steelbooks 4K, classées par date. Un seul mail par semaine : les précommandes ouvertes, le vendredi.</p>
-  <div class="chiffres"><span><b id="nb">·</b> sorties à venir</span><span>Mail récap : vendredi 19h</span></div>
+  <h1>Radar Steelbook</h1>
+  <p>Les sorties Steelbook 4K en France, les précommandes et les bons plans ciné du Daron.</p>
+  <nav class="raccourcis" aria-label="Accès rapides">
+    <a class="bouton" href="#vu-sur-le-daron">Sorties de la semaine</a>
+    <a class="bouton secondaire" href="#bons-plans-titre">Bons plans ciné</a>
+  </nav>
 </header>
 <main>
+  <section class="vedettes" data-amazon-placement="vu_sur_le_daron" aria-labelledby="titre-vu">
+    <div class="rubrique" id="vu-sur-le-daron">
+      <h2 id="titre-vu">Vu sur Le Daron</h2>
+      <span class="affiliation">Liens affiliés Amazon</span>
+    </div>
+    <div id="selection-daron" class="selection-daron">
+      <p class="vide">Retrouve les dernières éditions dans le <a href="#calendrier">calendrier des sorties</a>.</p>
+    </div>
+  </section>
+
+  <section class="bon-plan" aria-labelledby="bons-plans-titre" data-amazon-placement="bon_plan_vedette">
+    <h2 class="titre-section" id="bons-plans-titre">Le bon plan ciné du dimanche</h2>
+    <div id="bon-plan-vedette">
+      <a href="#archives-bons-plans">Parcourir les bons plans du Daron</a>
+    </div>
+  </section>
+
+  <section data-amazon-placement="calendrier" aria-labelledby="calendrier">
+  <h2 class="titre-section" id="calendrier">Calendrier des sorties</h2>
+  <div class="filtres" role="group" aria-label="Filtrer le calendrier">
+    <button type="button" class="on" data-f="avenir" aria-pressed="true">À venir</button>
+    <button type="button" data-f="dispo" aria-pressed="false">Déjà sortis</button>
+  </div>
+  <div id="liste"><!-- CATALOGUE-AUTO:DEBUT : zone générée depuis data/steelbooks.json par scripts/build-catalogue.mjs. Ne pas modifier à la main. -->
+<details class="mois-bloc" open>
+<summary><span class="nom">novembre 2026</span><span class="nb">21 sorties</span></summary>
+<div class="sb" data-id="supergirl"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/supergirl.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Supergirl</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H6XNWTVQ?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="godzilla-minus-one"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/godzilla-minus-one.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Godzilla Minus One</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HHK39LWS?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="disjoncte"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/disjoncte.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Disjoncté</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H773SBRM?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="harry-potter-coffret-8-films"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/harry-potter-coffret-8-films.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Harry Potter (coffret 8 films)</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HDQRT2R5?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="retour-vers-le-futur-trilogie"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/retour-vers-le-futur-trilogie.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Retour vers le futur (trilogie)</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HFYLDLSW?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="game-of-thrones-coffret-8-steelbooks"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/game-of-thrones-coffret-8-steelbooks.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Game of Thrones (coffret 8 steelbooks)</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0GXLFVBPZ?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="coffret-horreur-80s"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/coffret-horreur-80s.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Coffret Horreur 80's</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HJ6LR5SZ/ref=cm_sw_r_as_gl_api_gl_i_FET33DYC7M8NPSAQ8P31?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=3d4ae8208081fd4bf930c7edaa194e82&amp;gaOptInStatus=true">Voir sur Amazon</a></div>
+<div class="sb" data-id="le-cercle-des-poetes-disparus"><div class="jour"><b>11</b><span>nov</span></div><img class="vig" src="images/steelbooks/le-cercle-des-poetes-disparus.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Le Cercle des poètes disparus</div><div class="date">11 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HH13QP2Q?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="vaiana"><div class="jour"><b>11</b><span>nov</span></div><img class="vig" src="images/steelbooks/vaiana.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Vaiana</div><div class="date">11 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HJ6P9MHG?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="evil-dead-burn"><div class="jour"><b>12</b><span>nov</span></div><img class="vig" src="images/steelbooks/evil-dead-burn.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Evil Dead Burn</div><div class="date">12 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HFKT2F6Q?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="autant-en-emporte-le-vent"><div class="jour"><b>18</b><span>nov</span></div><img class="vig" src="images/steelbooks/autant-en-emporte-le-vent.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Autant en emporte le vent</div><div class="date">18 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H9ZLF81Y?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="la-petite-boutique-des-horreurs"><div class="jour"><b>18</b><span>nov</span></div><img class="vig" src="images/steelbooks/la-petite-boutique-des-horreurs.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">La Petite Boutique des horreurs</div><div class="date">18 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H6XLD84P?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="lodyssee"><div class="jour"><b>18</b><span>nov</span></div><img class="vig" src="images/steelbooks/lodyssee.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">L'Odyssée</div><div class="date">18 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HMY41Z9K?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="les-ailes-de-lenfer"><div class="jour"><b>18</b><span>nov</span></div><img class="vig" src="images/steelbooks/les-ailes-de-lenfer.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Les Ailes de l'enfer</div><div class="date">18 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HLGX3TZ3?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="high-society"><div class="jour"><b>18</b><span>nov</span></div><img class="vig" src="images/steelbooks/high-society.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">High Society</div><div class="date">18 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H8CQPLYD?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="le-bon-la-brute-et-le-truand"><div class="jour"><b>18</b><span>nov</span></div><img class="vig" src="images/steelbooks/le-bon-la-brute-et-le-truand.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Le Bon, la Brute et le Truand</div><div class="date">18 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H5XGB5MW?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="scary-movie"><div class="jour"><b>25</b><span>nov</span></div><img class="vig" src="images/steelbooks/scary-movie.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Scary Movie</div><div class="date">25 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HFKSR75T?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="rocky"><div class="jour"><b>25</b><span>nov</span></div><img class="vig" src="images/steelbooks/rocky.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Rocky</div><div class="date">25 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HFYLWR9S?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="hook"><div class="jour"><b>25</b><span>nov</span></div><img class="vig" src="images/steelbooks/hook.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Hook</div><div class="date">25 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HJRYSXDQ?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="benjamin-gates-et-le-tresor-des-templiers"><div class="jour"><b>25</b><span>nov</span></div><img class="vig" src="images/steelbooks/benjamin-gates-et-le-tresor-des-templiers.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Benjamin Gates et le trésor des templiers</div><div class="date">25 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HLHB1445?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="projet-derniere-chance"><div class="jour"><b>25</b><span>nov</span></div><img class="vig" src="images/steelbooks/projet-derniere-chance.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Projet Dernière Chance</div><div class="date">25 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H72H4JMK?tag=antho24kb-21">Voir sur Amazon</a></div>
+</details>
+<details class="mois-bloc" open>
+<summary><span class="nom">décembre 2026</span><span class="nb">17 sorties</span></summary>
+<div class="sb" data-id="loeuf-de-lange-steelbook-4k"><div class="jour"><b>1</b><span>déc</span></div><img class="vig" src="images/steelbooks/loeuf-de-lange-steelbook-4k.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">L'Oeuf de l'ange (steelbook 4K)</div><div class="date">1 décembre</div><div class="statut">Date annoncée</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=L%20Oeuf%20de%20l%20ange%204K%20steelbook&amp;tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="le-dernier-combat"><div class="jour"><b>2</b><span>déc</span></div><img class="vig" src="images/steelbooks/le-dernier-combat.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Le Dernier Combat</div><div class="date">2 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Le%20Dernier%20Combat%204K%20steelbook&amp;tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="shrek"><div class="jour"><b>2</b><span>déc</span></div><img class="vig" src="images/steelbooks/shrek.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Shrek</div><div class="date">2 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Shrek%204K%20steelbook&amp;tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="the-crow"><div class="jour"><b>2</b><span>déc</span></div><img class="vig" src="images/steelbooks/the-crow.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">The Crow</div><div class="date">2 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=The%20Crow%204K%20steelbook&amp;tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="house-of-the-dragon-saison-3"><div class="jour"><b>2</b><span>déc</span></div><img class="vig" src="images/steelbooks/house-of-the-dragon-saison-3.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">House of the Dragon, saison 3</div><div class="date">2 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HDQZXGJ1?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="le-seigneur-des-anneaux-les-anneaux-de-pouvoir-saison-1"><div class="jour"><b>9</b><span>déc</span></div><img class="vig" src="images/steelbooks/le-seigneur-des-anneaux-les-anneaux-de-pouvoir-saison-1.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Le Seigneur des anneaux : Les Anneaux de Pouvoir, saisons 1 à 4</div><div class="date">9 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HJFFZ7RN?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="princesse-mononoke"><div class="jour"><b>11</b><span>déc</span></div><img class="vig" src="images/steelbooks/princesse-mononoke.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Princesse Mononoké</div><div class="date">11 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Princesse%20Mononoke%204K%20steelbook&amp;tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="spider-man-brand-new-day-steelbook-b"><div class="jour"><b>16</b><span>déc</span></div><img class="vig" src="images/steelbooks/spider-man-brand-new-day-steelbook-b.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Spider-Man : Brand New Day (steelbook B)</div><div class="date">16 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HLH6KH3L?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="la-fin-doak-street"><div class="jour"><b>16</b><span>déc</span></div><img class="vig" src="images/steelbooks/la-fin-doak-street.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">La Fin d'Oak Street</div><div class="date">16 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HDW4PBWX?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="piege-de-cristal"><div class="jour"><b>16</b><span>déc</span></div><img class="vig" src="images/steelbooks/piege-de-cristal.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Piège de cristal</div><div class="date">16 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HN5W8K7P/ref=cm_sw_r_as_gl_api_gl_i_1XA8R44XYKG4RJ5J9PJZ?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=aae3af2607a15a44ab3953318276a4b1&amp;gaOptInStatus=true">Voir sur Amazon</a></div>
+<div class="sb" data-id="le-monde-de-narnia-chapitre-1"><div class="jour"><b>16</b><span>déc</span></div><img class="vig" src="images/steelbooks/le-monde-de-narnia-chapitre-1.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Le Monde de Narnia : Chapitre 1</div><div class="date">16 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HNXQWW96?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="terminator"><div class="jour"><b>21</b><span>déc</span></div><img class="vig" src="images/steelbooks/terminator.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Terminator</div><div class="date">21 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HNPYZWTY?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="a-i-intelligence-artificielle"><div class="jour"><b>23</b><span>déc</span></div><img class="vig" src="images/steelbooks/a-i-intelligence-artificielle.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">A.I. Intelligence artificielle</div><div class="date">23 décembre</div><div class="statut">Date annoncée</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=A.I.%20Intelligence%20artificielle%204K%20steelbook&amp;tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="malfaisante-other-mommy"><div class="jour"><b>31</b><span>déc</span></div><img class="vig" src="images/steelbooks/malfaisante-other-mommy.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Malfaisante (Other Mommy)</div><div class="date">31 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HN35B7HL/ref=cm_sw_r_as_gl_api_gl_i_8BD5SE8492GF8KW5V55C?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=87b15542d5de6511478f5b88cf379450&amp;gaOptInStatus=true">Voir sur Amazon</a></div>
+<div class="sb" data-id="mystic-river"><div class="jour"><b>31</b><span>déc</span></div><img class="vig" src="images/steelbooks/mystic-river.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Mystic River</div><div class="date">31 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HSYHRLT5?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="sweeney-todd"><div class="jour"><b>31</b><span>déc</span></div><img class="vig" src="images/steelbooks/sweeney-todd.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Sweeney Todd</div><div class="date">31 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HTCGFHX5?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="south-park"><div class="jour"><b>31</b><span>déc</span></div><img class="vig" src="images/steelbooks/south-park.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">South Park : Bigger, Longer &amp; Uncut</div><div class="date">31 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HTCDWF4Q?tag=antho24kb-21">Voir sur Amazon</a></div>
+</details>
+<details class="mois-bloc" open>
+<summary><span class="nom">janvier 2027</span><span class="nb">5 sorties</span></summary>
+<div class="sb" data-id="jackie-chan-dans-le-bronx"><div class="jour"><b>8</b><span>janv</span></div><img class="vig" src="images/steelbooks/jackie-chan-dans-le-bronx.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Jackie Chan dans le Bronx</div><div class="date">8 janvier</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HSYC8GK9?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="ginger-snaps"><div class="jour"><b>20</b><span>janv</span></div><img class="vig" src="images/steelbooks/ginger-snaps.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Ginger Snaps</div><div class="date">20 janvier</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HNXL2SSZ?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="resident-evil-2026"><div class="jour"><b>22</b><span>janv</span></div><img class="vig" src="images/steelbooks/resident-evil-2026.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Resident Evil (2026)</div><div class="date">22 janvier</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HKXZPTF2?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="les-ensorceleuses-2"><div class="jour"><b>27</b><span>janv</span></div><img class="vig" src="images/steelbooks/les-ensorceleuses-2.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Les Ensorceleuses 2</div><div class="date">27 janvier</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Les%20Ensorceleuses%202%204K%20steelbook&amp;tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="une-journee-en-enfer"><div class="jour"><b>27</b><span>janv</span></div><img class="vig" src="images/steelbooks/une-journee-en-enfer.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Une journée en enfer</div><div class="date">27 janvier</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HN5PJJQQ/ref=cm_sw_r_as_gl_api_gl_i_CY5S2R9P4ZEK5XQ384WC?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=e70e29da57c4076edf83b0ee4c33b3d7&amp;gaOptInStatus=true">Voir sur Amazon</a></div>
+</details>
+<details class="mois-bloc" open>
+<summary><span class="nom">février 2027</span><span class="nb">8 sorties</span></summary>
+<div class="sb" data-id="trainspotting"><div class="jour"><b>3</b><span>févr</span></div><img class="vig" src="images/steelbooks/trainspotting.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Trainspotting</div><div class="date">3 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Trainspotting%204K%20steelbook&amp;tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="king-kong"><div class="jour"><b>3</b><span>févr</span></div><img class="vig" src="images/steelbooks/king-kong.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">King Kong</div><div class="date">3 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=King%20Kong%204K%20steelbook&amp;tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="twister"><div class="jour"><b>3</b><span>févr</span></div><img class="vig" src="images/steelbooks/twister.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Twister</div><div class="date">3 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Twister%204K%20steelbook&amp;tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="avatar-le-dernier-maitre-de-lair"><div class="jour"><b>10</b><span>févr</span></div><img class="vig" src="images/steelbooks/avatar-le-dernier-maitre-de-lair.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Avatar : Le Dernier maître de l'air</div><div class="date">10 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Avatar%20Aang%20Le%20Dernier%20maitre%20de%20l%20air%204K%20steelbook&amp;tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="street-fighter-2026-steelbook-heros"><div class="jour"><b>11</b><span>févr</span></div><img class="vig" src="images/steelbooks/street-fighter-2026-steelbook-heros.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Street Fighter (2026), steelbook Héros</div><div class="date">11 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HN2TNGRD/ref=cm_sw_r_as_gl_api_gl_i_QSR1FH6Z769P6QPZV140?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=56d97796c8f34bf357a3cb61aa259092&amp;gaOptInStatus=true">Voir sur Amazon</a></div>
+<div class="sb" data-id="street-fighter-2026-steelbook-vilains"><div class="jour"><b>11</b><span>févr</span></div><img class="vig" src="images/steelbooks/street-fighter-2026-steelbook-vilains.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Street Fighter (2026), steelbook Vilains</div><div class="date">11 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Street%20Fighter%202026%204K%20steelbook%20Vilains&amp;tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="clayface"><div class="jour"><b>24</b><span>févr</span></div><img class="vig" src="images/steelbooks/clayface.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Clayface</div><div class="date">24 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HNPNF6KR?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="leprechaun-1-et-2"><div class="jour"><b>24</b><span>févr</span></div><img class="vig" src="images/steelbooks/leprechaun-1-et-2.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Leprechaun 1 et 2</div><div class="date">24 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HQKD2QWH/ref=cm_sw_r_as_gl_api_gl_i_DDYPXB7J9N4KHFFM332Y?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=a1143863ae6bc39e1e0ba6c23c0b1f87&amp;gaOptInStatus=true">Voir sur Amazon</a></div>
+</details>
+<details class="mois-bloc" open>
+<summary><span class="nom">mars 2027</span><span class="nb">3 sorties</span></summary>
+<div class="sb" data-id="heart-of-the-beast"><div class="jour"><b>3</b><span>mars</span></div><img class="vig" src="images/steelbooks/heart-of-the-beast.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Heart of the Beast</div><div class="date">3 mars</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HSQMVY2N?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="exorciste-3"><div class="jour"><b>24</b><span>mars</span></div><img class="vig" src="images/steelbooks/exorciste-3.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">L'Exorciste III</div><div class="date">24 mars</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HT1Z8S22?tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="star-trek-original-collection"><div class="jour"><b>24</b><span>mars</span></div><img class="vig" src="images/steelbooks/star-trek-original-collection.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Star Trek Original Collection</div><div class="date">24 mars</div><div class="statut">Date annoncée</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Star%20Trek%20Original%20Collection%204K%20steelbook&amp;tag=antho24kb-21">Voir sur Amazon</a></div>
+</details>
+<details class="mois-bloc" open>
+<summary><span class="nom">Date à confirmer</span><span class="nb">2 sorties</span></summary>
+<div class="sb" data-id="retour-a-silent-hill-collector-steelbook"><div class="jour"><b>?</b><span>2027</span></div><img class="vig" src="images/steelbooks/retour-a-silent-hill-collector-steelbook.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Retour à Silent Hill (collector steelbook)</div><div class="date"></div><div class="statut">Date à confirmer · 2027</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Retour%20a%20Silent%20Hill%204K%20collector%20steelbook&amp;tag=antho24kb-21">Voir sur Amazon</a></div>
+<div class="sb" data-id="loeuf-de-lange-collector-speciale-fnac"><div class="jour"><b>?</b><span>2027</span></div><img class="vig" src="images/steelbooks/loeuf-de-lange-collector-speciale-fnac.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">L'Oeuf de l'ange (collector Spéciale Fnac)</div><div class="date"></div><div class="statut">Date à confirmer · 2027</div></div><span class="excl">Exclusivité Fnac</span></div>
+</details>
+<!-- CATALOGUE-AUTO:FIN --></div>
+  </section>
 
   <div class="titre-section">Précommandes ouvertes</div>
   <!-- ALERTE-UNE : bloc géré à la main par Antho/Claude (alertes précommande). Ne JAMAIS supprimer ni modifier par la mise à jour automatique. Max 4 items, le plus récent en haut. Un item = <div class="al"> avec <img src="alertes/thumb-XXX.webp"> optionnel + <div class="txt"> (titre, date, bouton). -->
@@ -156,8 +278,10 @@
   </div>
   <!-- /ALERTE-UNE -->
 
-  <div class="titre-section" id="bons-plans-titre">Bons plans du Daron</div>
-  <div id="bons-plans"></div>
+  <details class="archives" id="archives-bons-plans" data-amazon-placement="archives_bons_plans">
+    <summary>Voir les anciens bons plans</summary>
+    <div id="bons-plans"></div>
+  </details>
 
   <div class="titre-section">Alerte par mail</div>
   <section class="mail alertes">
@@ -185,91 +309,10 @@
     </div>
   </section>
 
-  <div class="titre-section" id="calendrier">Calendrier des sorties</div>
-  <div class="filtres" role="group" aria-label="Filtrer le calendrier">
-    <button type="button" class="on" data-f="avenir">À venir</button>
-    <button type="button" data-f="dispo">Disponibles</button>
-  </div>
-  <div id="liste"><!-- CATALOGUE-AUTO:DEBUT : zone générée depuis data/steelbooks.json par scripts/build-catalogue.mjs. Ne pas modifier à la main. -->
-<details class="mois-bloc" open>
-<summary><span class="nom">novembre 2026</span><span class="nb">21 sorties</span></summary>
-<div class="sb" data-id="supergirl"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/supergirl.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Supergirl</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H6XNWTVQ?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="godzilla-minus-one"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/godzilla-minus-one.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Godzilla Minus One</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HHK39LWS?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="disjoncte"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/disjoncte.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Disjoncté</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H773SBRM?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="harry-potter-coffret-8-films"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/harry-potter-coffret-8-films.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Harry Potter (coffret 8 films)</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HDQRT2R5?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="retour-vers-le-futur-trilogie"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/retour-vers-le-futur-trilogie.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Retour vers le futur (trilogie)</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HFYLDLSW?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="game-of-thrones-coffret-8-steelbooks"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/game-of-thrones-coffret-8-steelbooks.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Game of Thrones (coffret 8 steelbooks)</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0GXLFVBPZ?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="coffret-horreur-80s"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/coffret-horreur-80s.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Coffret Horreur 80's</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HJ6LR5SZ/ref=cm_sw_r_as_gl_api_gl_i_FET33DYC7M8NPSAQ8P31?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=3d4ae8208081fd4bf930c7edaa194e82&amp;gaOptInStatus=true">Amazon</a></div>
-<div class="sb" data-id="le-cercle-des-poetes-disparus"><div class="jour"><b>11</b><span>nov</span></div><img class="vig" src="images/steelbooks/le-cercle-des-poetes-disparus.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Le Cercle des poètes disparus</div><div class="date">11 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HH13QP2Q?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="vaiana"><div class="jour"><b>11</b><span>nov</span></div><img class="vig" src="images/steelbooks/vaiana.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Vaiana</div><div class="date">11 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HJ6P9MHG?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="evil-dead-burn"><div class="jour"><b>12</b><span>nov</span></div><img class="vig" src="images/steelbooks/evil-dead-burn.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Evil Dead Burn</div><div class="date">12 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HFKT2F6Q?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="autant-en-emporte-le-vent"><div class="jour"><b>18</b><span>nov</span></div><img class="vig" src="images/steelbooks/autant-en-emporte-le-vent.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Autant en emporte le vent</div><div class="date">18 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H9ZLF81Y?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="la-petite-boutique-des-horreurs"><div class="jour"><b>18</b><span>nov</span></div><img class="vig" src="images/steelbooks/la-petite-boutique-des-horreurs.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">La Petite Boutique des horreurs</div><div class="date">18 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H6XLD84P?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="lodyssee"><div class="jour"><b>18</b><span>nov</span></div><img class="vig" src="images/steelbooks/lodyssee.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">L'Odyssée</div><div class="date">18 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HMY41Z9K?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="les-ailes-de-lenfer"><div class="jour"><b>18</b><span>nov</span></div><img class="vig" src="images/steelbooks/les-ailes-de-lenfer.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Les Ailes de l'enfer</div><div class="date">18 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HLGX3TZ3?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="high-society"><div class="jour"><b>18</b><span>nov</span></div><img class="vig" src="images/steelbooks/high-society.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">High Society</div><div class="date">18 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H8CQPLYD?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="le-bon-la-brute-et-le-truand"><div class="jour"><b>18</b><span>nov</span></div><img class="vig" src="images/steelbooks/le-bon-la-brute-et-le-truand.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Le Bon, la Brute et le Truand</div><div class="date">18 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H5XGB5MW?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="scary-movie"><div class="jour"><b>25</b><span>nov</span></div><img class="vig" src="images/steelbooks/scary-movie.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Scary Movie</div><div class="date">25 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HFKSR75T?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="rocky"><div class="jour"><b>25</b><span>nov</span></div><img class="vig" src="images/steelbooks/rocky.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Rocky</div><div class="date">25 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HFYLWR9S?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="hook"><div class="jour"><b>25</b><span>nov</span></div><img class="vig" src="images/steelbooks/hook.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Hook</div><div class="date">25 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HJRYSXDQ?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="benjamin-gates-et-le-tresor-des-templiers"><div class="jour"><b>25</b><span>nov</span></div><img class="vig" src="images/steelbooks/benjamin-gates-et-le-tresor-des-templiers.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Benjamin Gates et le trésor des templiers</div><div class="date">25 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HLHB1445?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="projet-derniere-chance"><div class="jour"><b>25</b><span>nov</span></div><img class="vig" src="images/steelbooks/projet-derniere-chance.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Projet Dernière Chance</div><div class="date">25 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H72H4JMK?tag=antho24kb-21">Amazon</a></div>
-</details>
-<details class="mois-bloc" open>
-<summary><span class="nom">décembre 2026</span><span class="nb">17 sorties</span></summary>
-<div class="sb" data-id="loeuf-de-lange-steelbook-4k"><div class="jour"><b>1</b><span>déc</span></div><img class="vig" src="images/steelbooks/loeuf-de-lange-steelbook-4k.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">L'Oeuf de l'ange (steelbook 4K)</div><div class="date">1 décembre</div><div class="statut">Date annoncée</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=L%20Oeuf%20de%20l%20ange%204K%20steelbook&amp;tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="le-dernier-combat"><div class="jour"><b>2</b><span>déc</span></div><img class="vig" src="images/steelbooks/le-dernier-combat.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Le Dernier Combat</div><div class="date">2 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Le%20Dernier%20Combat%204K%20steelbook&amp;tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="shrek"><div class="jour"><b>2</b><span>déc</span></div><img class="vig" src="images/steelbooks/shrek.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Shrek</div><div class="date">2 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Shrek%204K%20steelbook&amp;tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="the-crow"><div class="jour"><b>2</b><span>déc</span></div><img class="vig" src="images/steelbooks/the-crow.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">The Crow</div><div class="date">2 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=The%20Crow%204K%20steelbook&amp;tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="house-of-the-dragon-saison-3"><div class="jour"><b>2</b><span>déc</span></div><img class="vig" src="images/steelbooks/house-of-the-dragon-saison-3.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">House of the Dragon, saison 3</div><div class="date">2 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HDQZXGJ1?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="le-seigneur-des-anneaux-les-anneaux-de-pouvoir-saison-1"><div class="jour"><b>9</b><span>déc</span></div><img class="vig" src="images/steelbooks/le-seigneur-des-anneaux-les-anneaux-de-pouvoir-saison-1.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Le Seigneur des anneaux : Les Anneaux de Pouvoir, saisons 1 à 4</div><div class="date">9 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HJFFZ7RN?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="princesse-mononoke"><div class="jour"><b>11</b><span>déc</span></div><img class="vig" src="images/steelbooks/princesse-mononoke.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Princesse Mononoké</div><div class="date">11 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Princesse%20Mononoke%204K%20steelbook&amp;tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="spider-man-brand-new-day-steelbook-b"><div class="jour"><b>16</b><span>déc</span></div><img class="vig" src="images/steelbooks/spider-man-brand-new-day-steelbook-b.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Spider-Man : Brand New Day (steelbook B)</div><div class="date">16 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HLH6KH3L?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="la-fin-doak-street"><div class="jour"><b>16</b><span>déc</span></div><img class="vig" src="images/steelbooks/la-fin-doak-street.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">La Fin d'Oak Street</div><div class="date">16 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HDW4PBWX?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="piege-de-cristal"><div class="jour"><b>16</b><span>déc</span></div><img class="vig" src="images/steelbooks/piege-de-cristal.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Piège de cristal</div><div class="date">16 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HN5W8K7P/ref=cm_sw_r_as_gl_api_gl_i_1XA8R44XYKG4RJ5J9PJZ?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=aae3af2607a15a44ab3953318276a4b1&amp;gaOptInStatus=true">Amazon</a></div>
-<div class="sb" data-id="le-monde-de-narnia-chapitre-1"><div class="jour"><b>16</b><span>déc</span></div><img class="vig" src="images/steelbooks/le-monde-de-narnia-chapitre-1.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Le Monde de Narnia : Chapitre 1</div><div class="date">16 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HNXQWW96?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="terminator"><div class="jour"><b>21</b><span>déc</span></div><img class="vig" src="images/steelbooks/terminator.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Terminator</div><div class="date">21 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HNPYZWTY?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="a-i-intelligence-artificielle"><div class="jour"><b>23</b><span>déc</span></div><img class="vig" src="images/steelbooks/a-i-intelligence-artificielle.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">A.I. Intelligence artificielle</div><div class="date">23 décembre</div><div class="statut">Date annoncée</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=A.I.%20Intelligence%20artificielle%204K%20steelbook&amp;tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="malfaisante-other-mommy"><div class="jour"><b>31</b><span>déc</span></div><img class="vig" src="images/steelbooks/malfaisante-other-mommy.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Malfaisante (Other Mommy)</div><div class="date">31 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HN35B7HL/ref=cm_sw_r_as_gl_api_gl_i_8BD5SE8492GF8KW5V55C?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=87b15542d5de6511478f5b88cf379450&amp;gaOptInStatus=true">Amazon</a></div>
-<div class="sb" data-id="mystic-river"><div class="jour"><b>31</b><span>déc</span></div><img class="vig" src="images/steelbooks/mystic-river.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Mystic River</div><div class="date">31 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HSYHRLT5?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="sweeney-todd"><div class="jour"><b>31</b><span>déc</span></div><img class="vig" src="images/steelbooks/sweeney-todd.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Sweeney Todd</div><div class="date">31 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HTCGFHX5?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="south-park"><div class="jour"><b>31</b><span>déc</span></div><img class="vig" src="images/steelbooks/south-park.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">South Park : Bigger, Longer &amp; Uncut</div><div class="date">31 décembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HTCDWF4Q?tag=antho24kb-21">Amazon</a></div>
-</details>
-<details class="mois-bloc" open>
-<summary><span class="nom">janvier 2027</span><span class="nb">5 sorties</span></summary>
-<div class="sb" data-id="jackie-chan-dans-le-bronx"><div class="jour"><b>8</b><span>janv</span></div><img class="vig" src="images/steelbooks/jackie-chan-dans-le-bronx.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Jackie Chan dans le Bronx</div><div class="date">8 janvier</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HSYC8GK9?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="ginger-snaps"><div class="jour"><b>20</b><span>janv</span></div><img class="vig" src="images/steelbooks/ginger-snaps.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Ginger Snaps</div><div class="date">20 janvier</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HNXL2SSZ?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="resident-evil-2026"><div class="jour"><b>22</b><span>janv</span></div><img class="vig" src="images/steelbooks/resident-evil-2026.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Resident Evil (2026)</div><div class="date">22 janvier</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HKXZPTF2?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="les-ensorceleuses-2"><div class="jour"><b>27</b><span>janv</span></div><img class="vig" src="images/steelbooks/les-ensorceleuses-2.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Les Ensorceleuses 2</div><div class="date">27 janvier</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Les%20Ensorceleuses%202%204K%20steelbook&amp;tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="une-journee-en-enfer"><div class="jour"><b>27</b><span>janv</span></div><img class="vig" src="images/steelbooks/une-journee-en-enfer.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Une journée en enfer</div><div class="date">27 janvier</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HN5PJJQQ/ref=cm_sw_r_as_gl_api_gl_i_CY5S2R9P4ZEK5XQ384WC?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=e70e29da57c4076edf83b0ee4c33b3d7&amp;gaOptInStatus=true">Amazon</a></div>
-</details>
-<details class="mois-bloc" open>
-<summary><span class="nom">février 2027</span><span class="nb">8 sorties</span></summary>
-<div class="sb" data-id="trainspotting"><div class="jour"><b>3</b><span>févr</span></div><img class="vig" src="images/steelbooks/trainspotting.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Trainspotting</div><div class="date">3 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Trainspotting%204K%20steelbook&amp;tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="king-kong"><div class="jour"><b>3</b><span>févr</span></div><img class="vig" src="images/steelbooks/king-kong.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">King Kong</div><div class="date">3 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=King%20Kong%204K%20steelbook&amp;tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="twister"><div class="jour"><b>3</b><span>févr</span></div><img class="vig" src="images/steelbooks/twister.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Twister</div><div class="date">3 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Twister%204K%20steelbook&amp;tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="avatar-le-dernier-maitre-de-lair"><div class="jour"><b>10</b><span>févr</span></div><img class="vig" src="images/steelbooks/avatar-le-dernier-maitre-de-lair.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Avatar : Le Dernier maître de l'air</div><div class="date">10 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Avatar%20Aang%20Le%20Dernier%20maitre%20de%20l%20air%204K%20steelbook&amp;tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="street-fighter-2026-steelbook-heros"><div class="jour"><b>11</b><span>févr</span></div><img class="vig" src="images/steelbooks/street-fighter-2026-steelbook-heros.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Street Fighter (2026), steelbook Héros</div><div class="date">11 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HN2TNGRD/ref=cm_sw_r_as_gl_api_gl_i_QSR1FH6Z769P6QPZV140?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=56d97796c8f34bf357a3cb61aa259092&amp;gaOptInStatus=true">Amazon</a></div>
-<div class="sb" data-id="street-fighter-2026-steelbook-vilains"><div class="jour"><b>11</b><span>févr</span></div><img class="vig" src="images/steelbooks/street-fighter-2026-steelbook-vilains.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Street Fighter (2026), steelbook Vilains</div><div class="date">11 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Street%20Fighter%202026%204K%20steelbook%20Vilains&amp;tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="clayface"><div class="jour"><b>24</b><span>févr</span></div><img class="vig" src="images/steelbooks/clayface.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Clayface</div><div class="date">24 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HNPNF6KR?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="leprechaun-1-et-2"><div class="jour"><b>24</b><span>févr</span></div><img class="vig" src="images/steelbooks/leprechaun-1-et-2.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Leprechaun 1 et 2</div><div class="date">24 février</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HQKD2QWH/ref=cm_sw_r_as_gl_api_gl_i_DDYPXB7J9N4KHFFM332Y?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=a1143863ae6bc39e1e0ba6c23c0b1f87&amp;gaOptInStatus=true">Amazon</a></div>
-</details>
-<details class="mois-bloc" open>
-<summary><span class="nom">mars 2027</span><span class="nb">3 sorties</span></summary>
-<div class="sb" data-id="heart-of-the-beast"><div class="jour"><b>3</b><span>mars</span></div><img class="vig" src="images/steelbooks/heart-of-the-beast.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Heart of the Beast</div><div class="date">3 mars</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HSQMVY2N?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="exorciste-3"><div class="jour"><b>24</b><span>mars</span></div><img class="vig" src="images/steelbooks/exorciste-3.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">L'Exorciste III</div><div class="date">24 mars</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0HT1Z8S22?tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="star-trek-original-collection"><div class="jour"><b>24</b><span>mars</span></div><img class="vig" src="images/steelbooks/star-trek-original-collection.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Star Trek Original Collection</div><div class="date">24 mars</div><div class="statut">Date annoncée</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Star%20Trek%20Original%20Collection%204K%20steelbook&amp;tag=antho24kb-21">Amazon</a></div>
-</details>
-<details class="mois-bloc" open>
-<summary><span class="nom">Date à confirmer</span><span class="nb">2 sorties</span></summary>
-<div class="sb" data-id="retour-a-silent-hill-collector-steelbook"><div class="jour"><b>?</b><span>2027</span></div><img class="vig" src="images/steelbooks/retour-a-silent-hill-collector-steelbook.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Retour à Silent Hill (collector steelbook)</div><div class="date"></div><div class="statut">Date à confirmer · 2027</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/s?k=Retour%20a%20Silent%20Hill%204K%20collector%20steelbook&amp;tag=antho24kb-21">Amazon</a></div>
-<div class="sb" data-id="loeuf-de-lange-collector-speciale-fnac"><div class="jour"><b>?</b><span>2027</span></div><img class="vig" src="images/steelbooks/loeuf-de-lange-collector-speciale-fnac.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">L'Oeuf de l'ange (collector Spéciale Fnac)</div><div class="date"></div><div class="statut">Date à confirmer · 2027</div></div><span class="excl">Exclusivité Fnac</span></div>
-</details>
-<!-- CATALOGUE-AUTO:FIN --></div>
-
 </main>
+
 <footer>
-  <p><a href="steelbook.html" style="color:inherit">Liste simple des sorties</a> · <a href="cadeaux-collectionneurs.html" style="color:inherit">Idées cadeaux collectionneurs</a></p>
+  <p><a href="steelbook.html" style="color:inherit">Liste simple des sorties</a> · <a href="cadeaux-collectionneurs.html" style="color:inherit">Idées cadeaux collectionneurs</a> · <a href="https://monbonecran.fr/" target="_blank" rel="noopener" style="color:inherit">Mon Bon Écran ↗</a></p>
   En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Les prix et la disponibilité sont ceux affichés sur Amazon. Les liens des bons plans sont des liens affiliés.
 </footer>
 
@@ -277,12 +320,64 @@
 /* Source unique : data/steelbooks.json. Après modification : node scripts/build-catalogue.mjs puis node scripts/sync-hub.mjs.
    Le calendrier est aussi présent en HTML statique dans #liste (lisible sans JavaScript) ; ce script le remplace par la vue filtrée. */
 let STEELBOOKS = [];
+// Sélection du dernier carrousel « Sorties de la semaine ». Les fiches et leurs liens viennent du catalogue.
+const VUS_SUR_LE_DARON = [
+  "spider-man-brand-new-day-steelbook-b",
+  "le-monde-de-narnia-chapitre-1",
+  "la-fin-doak-street",
+  "piege-de-cristal"
+];
+const dateCourte = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "Europe/Paris" });
+
+function boutonAmazon(lien, titre, texte = "Voir sur Amazon") {
+  const bouton = document.createElement("a");
+  bouton.className = "bouton";
+  bouton.href = lien;
+  bouton.target = "_blank";
+  bouton.rel = "noopener sponsored nofollow";
+  bouton.textContent = texte;
+  bouton.setAttribute("aria-label", "Voir " + titre + " sur Amazon");
+  return bouton;
+}
+
+function afficherVusSurLeDaron() {
+  const index = new Map(STEELBOOKS.map(item => [item.id, item]));
+  const selection = VUS_SUR_LE_DARON.map(id => index.get(id)).filter(item => item?.lien && item.distribution !== "fnac_exclusif");
+  const cartes = selection.map(item => {
+    const carte = document.createElement("article");
+    carte.className = "carte-daron";
+    carte.dataset.id = item.id;
+    if (item.image) {
+      const visuel = document.createElement("div");
+      visuel.className = "visuel-daron";
+      const image = document.createElement("img");
+      image.src = item.image;
+      image.alt = "";
+      image.width = 120;
+      image.height = 86;
+      visuel.append(image);
+      carte.append(visuel);
+    }
+    const titre = document.createElement("h3");
+    titre.textContent = item.titre;
+    carte.append(titre);
+    if (item.date) {
+      const date = document.createElement("p");
+      const jour = dateCourte.format(new Date(item.date + "T12:00:00Z"));
+      date.textContent = item.date <= aujourdhui ? "Sorti le " + jour : "Sortie le " + jour;
+      carte.append(date);
+    }
+    carte.append(boutonAmazon(item.lien, item.titre));
+    return carte;
+  });
+  if (cartes.length) document.getElementById("selection-daron").replaceChildren(...cartes);
+}
 
 const liste = document.getElementById("liste");
 const listeStatique = liste.innerHTML;
 const aujourdhui = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date());
 const moisActuel = aujourdhui.slice(0, 7);
-/* Filtres : "avenir" = sorties à venir uniquement (date après aujourd'hui ; dès que la date est atteinte, le steelbook passe dans Disponibles) ; "dispo" = tous les disponibles, tous mois (mois en cours ouvert, les autres repliés). */
+/* Dès la date de sortie, un Steelbook passe dans « Déjà sortis ». La date ne donne aucune information sur le stock. */
 function carte(s, aujourdhui) {
   const el = document.createElement("div");
   el.className = "sb";
@@ -301,7 +396,7 @@ function carte(s, aujourdhui) {
     const d = new Date(s.date + "T12:00:00");
     el.querySelector(".jour b").textContent = d.getDate();
     el.querySelector(".jour span").textContent = d.toLocaleDateString("fr-FR", { month: "short" }).replace(".", "");
-    el.querySelector(".date").textContent = d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+    if (s.date <= aujourdhui) el.querySelector(".date").textContent = "Sorti le " + dateCourte.format(d);
   } else {
     el.querySelector(".jour b").textContent = "?";
     el.querySelector(".jour span").textContent = annee;
@@ -320,30 +415,20 @@ function carte(s, aujourdhui) {
     el.appendChild(ex);
     return el;
   }
-  const a = document.createElement("a");
-  a.className = "bouton";
-  a.target = "_blank";
-  a.rel = "noopener sponsored";
-  a.textContent = "Amazon";
-  if (s.date && s.date <= aujourdhui) {
-    el.classList.add("passe");
-    a.className = "dispo";
-    a.textContent = "Disponible sur Amazon";
-  }
-  a.href = s.lien;
-  el.appendChild(a);
+  if (s.date && s.date <= aujourdhui) el.classList.add("passe");
+  el.append(boutonAmazon(s.lien, s.titre));
   return el;
 }
 function afficher(mode) {
   liste.innerHTML = "";
   let items = [...STEELBOOKS];
-  /* Date à confirmer (date null) : affichée dans « À venir », en dernier groupe ; jamais dans « Disponibles ». */
+  /* Date à confirmer (date null) : affichée dans « À venir », en dernier groupe ; jamais dans « Déjà sortis ». */
   if (mode === "avenir") items = items.filter(s => !s.date || s.date > aujourdhui);
   if (mode === "dispo") items = items.filter(s => s.date && s.date <= aujourdhui);
   const ordre = (a, b) => !a.date ? (!b.date ? 0 : 1) : !b.date ? -1 : mode === "dispo" ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date);
   items = items.map((s, i) => ({ s, i })).sort((x, y) => ordre(x.s, y.s) || x.i - y.i).map(x => x.s);
   if (!items.length) {
-    liste.innerHTML = '<p class="vide">' + (mode === "dispo" ? "Aucun steelbook disponible pour le moment." : "Les prochaines sorties arrivent très bientôt.") + '</p>';
+    liste.innerHTML = '<p class="vide">' + (mode === "dispo" ? "Aucune sortie passée dans le calendrier." : "Les prochaines sorties arrivent très bientôt.") + '</p>';
     return;
   }
   const groupes = [];
@@ -375,11 +460,10 @@ async function chargerSteelbooks() {
     const donnees = await reponse.json();
     if (!Array.isArray(donnees)) throw new Error("Le catalogue doit être une liste.");
     STEELBOOKS = donnees;
-    document.getElementById("nb").textContent = STEELBOOKS.filter(s => !s.date || s.date > aujourdhui).length;
+    afficherVusSurLeDaron();
     afficher("avenir");
   } catch (erreur) {
     console.error("Impossible de charger le catalogue des steelbooks.", erreur);
-    document.getElementById("nb").textContent = "·";
     liste.innerHTML = listeStatique.includes('class="sb"') ? listeStatique : '<p class="vide">Le calendrier est momentanément indisponible.</p>';
   }
 }
@@ -397,7 +481,10 @@ document.getElementById("fermer-mail").addEventListener("click", () => {
 });
 document.querySelectorAll(".filtres button").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".filtres button").forEach(x => x.classList.toggle("on", x === btn));
+    document.querySelectorAll(".filtres button").forEach(x => {
+      x.classList.toggle("on", x === btn);
+      x.setAttribute("aria-pressed", String(x === btn));
+    });
     afficher(btn.dataset.f);
   });
 });
@@ -409,7 +496,9 @@ document.addEventListener("click", (event) => {
   gtag("event", "amazon_click", {
     link_url: url,
     link_text: lien.textContent.trim(),
-    page_location: window.location.href
+    page_location: window.location.href,
+    product_id: lien.closest("[data-id]")?.dataset.id ?? url.match(/\/dp\/([A-Z0-9]{10})(?:[/?#]|$)/i)?.[1] ?? url,
+    placement: lien.closest("[data-amazon-placement]")?.dataset.amazonPlacement ?? (lien.closest(".une") ? "precommandes" : "autre")
   });
 });
 
@@ -418,7 +507,8 @@ chargerSteelbooks();
 <script>
 /* BONS PLANS DU DARON : pour en ajouter un, copie une ligne en haut (le plus récent d'abord). Date AAAA-MM-JJ, titre, lien Amazon avec le tag antho24kb-21. */
 const BONS_PLANS = [
-  {date:"2026-12-20",titre:"Quiz Disney (Winning Moves, 500 questions)",lien:"https://www.amazon.fr/dp/B01CE7N67K?tag=antho24kb-21"},
+  {id:"quiz-disney",date:"2026-12-20",titre:"Quiz Disney (Winning Moves, 500 questions)",lien:"https://www.amazon.fr/dp/B01CE7N67K?tag=antho24kb-21",
+   image:"images/bons-plans/quiz-disney.webp",description:"Un quiz sur les classiques Disney à jouer en famille dès 8 ans."},
   {date:"2026-12-13",titre:"Harry Potter à l’école des sorciers (édition illustrée MinaLima)",lien:"https://www.amazon.fr/dp/2075145938?tag=antho24kb-21"},
   {date:"2026-12-11",titre:"Gladiator (Blu-ray 4K)",lien:"https://www.amazon.fr/dp/B0BHT9LK6R?tag=antho24kb-21"},
   {date:"2026-12-11",titre:"Les Incorruptibles (Blu-ray 4K)",lien:"https://www.amazon.fr/dp/B0BHN2XXJD?tag=antho24kb-21"},
@@ -432,16 +522,56 @@ const BONS_PLANS = [
   {date:"2026-11-10",titre:"Machine à pop-corn",lien:"https://www.amazon.fr/dp/B0D47X76VC/ref=cm_sw_r_as_gl_api_gl_i_XPBF3QF9RQGM9TBPXFQK?linkCode=ml1&tag=antho24kb-21&linkId=815a611be91badcdb22dd7c36486b05a&gaOptInStatus=true"},
   {date:"2026-11-09",titre:"The Art of Cinematic Storytelling",lien:"https://www.amazon.fr/dp/0190054336/ref=cm_sw_r_as_gl_api_gl_i_26T4R6NGX3VS0NRKKPS5?linkCode=ml1&tag=antho24kb-21&linkId=22715e7d7ecf73a08754c076ff460906&gaOptInStatus=true"}
 ];
-(function(){
-  const L=document.getElementById("bons-plans");
-  if(!BONS_PLANS.length){const d=document.createElement("div");d.className="vide";d.textContent="Les premiers bons plans arrivent très vite.";L.appendChild(d);return}
-  BONS_PLANS.forEach(p=>{const d=new Date(p.date+"T12:00:00");
-    const el=document.createElement("div");el.className="sb";
-    const j=document.createElement("div");j.className="jour";const b=document.createElement("b");b.textContent=d.getDate();const sp=document.createElement("span");sp.textContent=d.toLocaleDateString("fr-FR",{month:"short"}).replace(".","");j.append(b,sp);
-    const t=document.createElement("div");t.className="txt";const ti=document.createElement("div");ti.className="titre";ti.textContent=p.titre;t.appendChild(ti);
-    const a=document.createElement("a");a.className="bouton";a.href=p.lien;a.rel="sponsored nofollow noopener";a.textContent="Voir";
-    el.append(j,t,a);L.appendChild(el)});
-})();
+const BON_PLAN_VEDETTE = "quiz-disney";
+const bonPlan = BONS_PLANS.find(item => item.id === BON_PLAN_VEDETTE);
+if (bonPlan) {
+  const carte = document.createElement("article");
+  carte.className = "bon-plan-contenu";
+  carte.dataset.id = bonPlan.id;
+  const image = document.createElement("img");
+  image.src = bonPlan.image;
+  image.alt = "";
+  image.width = 82;
+  image.height = 96;
+  const texte = document.createElement("div");
+  const titre = document.createElement("h3");
+  titre.textContent = bonPlan.titre;
+  const description = document.createElement("p");
+  description.textContent = bonPlan.description;
+  texte.append(titre, description, boutonAmazon(bonPlan.lien, bonPlan.titre));
+  carte.append(image, texte);
+  document.getElementById("bon-plan-vedette").replaceChildren(carte);
+}
+
+const listeBonsPlans = document.getElementById("bons-plans");
+const archivesBonsPlans = BONS_PLANS.filter(item => item !== bonPlan);
+for (const item of archivesBonsPlans) {
+  const carte = document.createElement("div");
+  carte.className = "sb";
+  if (item.id) carte.dataset.id = item.id;
+  const jour = document.createElement("div");
+  jour.className = "jour";
+  const date = new Date(item.date + "T12:00:00Z");
+  const numero = document.createElement("b");
+  numero.textContent = date.getUTCDate();
+  const mois = document.createElement("span");
+  mois.textContent = date.toLocaleDateString("fr-FR", { month: "short", timeZone: "Europe/Paris" }).replace(".", "");
+  jour.append(numero, mois);
+  const texte = document.createElement("div");
+  texte.className = "txt";
+  const titre = document.createElement("div");
+  titre.className = "titre";
+  titre.textContent = item.titre;
+  texte.append(titre);
+  carte.append(jour, texte, boutonAmazon(item.lien, item.titre, "Voir"));
+  listeBonsPlans.append(carte);
+}
+if (!archivesBonsPlans.length) {
+  const message = document.createElement("p");
+  message.className = "vide";
+  message.textContent = "Les anciens bons plans apparaîtront ici.";
+  listeBonsPlans.append(message);
+}
 </script>
 </body>
 </html>
