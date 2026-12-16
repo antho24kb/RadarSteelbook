@@ -534,5 +534,23 @@
       }
     ],
     "image": "images/steelbooks/dune-troisieme-partie.webp"
+  },
+  {
+    "id": "dune-trilogie-collector",
+    "date": null,
+    "titre": "Dune : La trilogie (coffret collector)",
+    "lien": "https://www.amazon.fr/dp/B0HW9SCM8M/ref=cm_sw_r_as_gl_api_gl_i_9E5S1QB4X3X2HHQ5SAA3?linkCode=ml1&tag=antho24kb-21&linkId=9e5a9ddff5ac71a3e25b74ca8c2da1ac&gaOptInStatus=true",
+    "description": "Coffret de 3 steelbooks 4K avec les Blu-ray et la maquette de l’ornithoptère. Visuel provisoire.",
+    "statut_date": "a_confirmer",
+    "periode": "2027",
+    "date_sources": [
+      {
+        "source": "SteelbookPro",
+        "valeur": null,
+        "vu_le": "2026-12-16",
+        "note": "Sortie indiquée en 2027, sans date précise."
+      }
+    ],
+    "image": "images/steelbooks/dune-trilogie-collector.webp"
   }
 ]
