@@ -516,5 +516,23 @@
       }
     ],
     "image": "images/steelbooks/loeuf-de-lange-collector-speciale-fnac.webp"
+  },
+  {
+    "id": "dune-troisieme-partie",
+    "date": null,
+    "titre": "Dune : Troisième partie",
+    "lien": "https://www.amazon.fr/dp/B0HWB371R8/ref=cm_sw_r_as_gl_api_gl_i_Y6NQZBHVNFQVSGG91WGH?linkCode=ml1&tag=antho24kb-21&linkId=1b2db6341d9999b1d7506c08c874efe4&gaOptInStatus=true",
+    "description": "Steelbook 4K Ultra HD + Blu-ray. Visuel provisoire.",
+    "statut_date": "a_confirmer",
+    "periode": "2027",
+    "date_sources": [
+      {
+        "source": "SteelbookPro",
+        "valeur": null,
+        "vu_le": "2026-12-16",
+        "note": "Sortie indiquée en 2027, sans date précise."
+      }
+    ],
+    "image": "images/steelbooks/dune-troisieme-partie.webp"
   }
 ]
