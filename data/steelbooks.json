@@ -552,5 +552,14 @@
       }
     ],
     "image": "images/steelbooks/dune-trilogie-collector.webp"
+  },
+  {
+    "id": "troie",
+    "date": null,
+    "titre": "Troie",
+    "lien": "https://www.amazon.fr/dp/B0HWRBPNF5/ref=cm_sw_r_as_gl_api_gl_i_QTFQWE4MF3TRH586GHQ3?linkCode=ml1&tag=antho24kb-21&linkId=c6b01c60b96f1bcb66657d7dc4ffc462&gaOptInStatus=true",
+    "description": "Steelbook 4K Ultra HD. Visuel non officiel. Date de sortie à confirmer.",
+    "statut_date": "a_confirmer",
+    "image": "images/steelbooks/troie.webp"
   }
 ]
