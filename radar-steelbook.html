@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://antho24kb.github.io/RadarSteelbook/">
 <meta property="og:title" content="Radar Steelbook">
 <meta property="og:description" content="Les sorties de steelbooks 4K, par date, et l'alerte précommande par mail.">
-<meta name="theme-color" content="#0f1113">
+<meta name="theme-color" content="#16120f">
 <link rel="preload" href="fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face{font-family:"Archivo Black";src:url(fonts/archivo-black-latin-400-normal.woff2) format("woff2");font-display:swap}
@@ -32,6 +32,23 @@
   header{padding-block:22px 4px}
   h1{margin:0;font:400 clamp(36px,9vw,66px)/.95 var(--noir);letter-spacing:-.03em;text-transform:uppercase}
   header p{margin:10px 0 0;font-size:16px;max-width:36em}
+  .retour{display:inline-block;margin-top:14px;font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--encre);padding:12px 0;min-height:44px}
+  .retour[hidden]{display:none}
+  body:not([data-vue="accueil"]) .blocs{display:none}
+  body[data-vue="accueil"] main>[data-page]{display:none!important}
+  body[data-vue]:not([data-vue="precommandes"]) main>[data-page="precommandes"]{display:none!important}
+  body[data-vue]:not([data-vue="semaine"]) main>[data-page="semaine"]{display:none!important}
+  body[data-vue]:not([data-vue="calendrier"]) main>[data-page="calendrier"]{display:none!important}
+  body[data-vue]:not([data-vue="bons-plans"]) main>[data-page="bons-plans"]{display:none!important}
+  .blocs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .bloc{display:flex;flex-direction:column;gap:6px;min-height:118px;padding:12px;background:var(--papier);color:var(--encre);text-decoration:none;box-shadow:inset 0 0 0 3px var(--encre);position:relative}
+  .bloc .num{font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.1em;color:var(--bleu)}
+  .bloc b{font-family:var(--noir);font-weight:400;font-size:17px;line-height:1.1;text-transform:uppercase}
+  .bloc .txt{font-size:13px;line-height:1.3;color:var(--gris)}
+  .bloc::after{content:"\2192";position:absolute;right:12px;bottom:8px;font-weight:700}
+  .bloc-pre{background:var(--orange)}.bloc-pre .num,.bloc-pre .txt{color:var(--encre)}
+  .bloc:active{background:var(--encre);color:#fff}.bloc:active .num,.bloc:active .txt{color:#fff}
+  @media(min-width:680px){.blocs{grid-template-columns:repeat(4,1fr)}.bloc{min-height:140px}}
   .raccourcis{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .raccourcis a.bouton{min-height:44px;display:inline-flex;align-items:center;padding:9px 11px;font-size:12px;letter-spacing:.015em}
   .raccourcis a.bouton::after{content:none}
@@ -119,6 +136,111 @@
   .vide{border:2px dashed var(--encre);padding:16px 14px;font-family:var(--mono);font-size:12px;color:var(--gris)}
   footer{max-width:780px;margin:34px auto 0;padding:14px 16px 46px;border-top:4px solid var(--encre);font-family:var(--mono);font-size:11px;color:var(--gris);line-height:1.6}
   @media(max-width:380px){.une .al img{width:50px}.sb .vig{width:44px;height:44px}.sb a.bouton{padding:8px 9px}}
+  /* ===== THÈME CINÉMA CLAIR : fond blanc, noir, rouge salle de cinéma, pellicule et tickets ===== */
+  :root{--page:#fefefd;--acier:#fefefd;--papier:#ffffff;--encre:#16120f;--bleu:#b3202a;--orange:#b3202a;--gris:#6b645b;--or:#b3202a;--or-doux:rgba(22,18,15,.2);--noir:"Bodoni 72","Bodoni MT",Didot,"Playfair Display",Georgia,"Times New Roman",serif}
+  html,body{background:var(--page)}
+  body{color:var(--encre)}
+  .bandeau{background:#16120f;color:#fff;letter-spacing:.22em}
+  .bandeau span:last-child{color:#b9b2a6}
+  .pellicule{height:22px;background:#16120f;background-image:repeating-linear-gradient(90deg,transparent 0 10px,#fbfaf7 10px 20px);background-size:30px 8px;background-repeat:repeat-x;background-position:5px 7px;border-bottom:1px solid #16120f}
+  header{padding-block:32px 6px;text-align:center}
+  h1{font-weight:400;font-size:clamp(40px,11vw,76px);line-height:1;letter-spacing:.04em;color:var(--encre)}
+  header p{margin:16px auto 0;color:var(--gris);font-size:15px;letter-spacing:.02em}
+  .retour{color:var(--encre);display:block;text-align:center;text-decoration:underline;text-decoration-color:var(--orange)}
+  .blocs{gap:14px;margin-top:30px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(min-width:680px){.blocs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .bloc{min-height:140px;padding:18px 14px;background:#fff;box-shadow:inset 0 0 0 1px var(--encre),4px 4px 0 var(--encre);gap:8px;text-align:left;transition:transform .15s,box-shadow .15s}
+  .bloc::before{content:"";position:absolute;left:-8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--page);box-shadow:inset 0 0 0 1px var(--encre);clip-path:inset(0 0 0 50%)}
+  .bloc .num{color:var(--orange);letter-spacing:.3em;font-size:11px}
+  .bloc .num::before{content:"N° "}
+  .bloc b{font-weight:400;font-size:clamp(14px,4.1vw,19px);letter-spacing:.03em;line-height:1.12;color:var(--encre);overflow-wrap:break-word}
+  .bloc .txt{color:var(--gris);font-size:12.5px;padding:7px 26px 0 0;border-top:1px dashed rgba(22,18,15,.35);margin-top:auto}
+  .bloc::after{color:var(--orange);right:14px;bottom:10px;font-weight:700}
+  .bloc-pre{background:var(--orange);box-shadow:inset 0 0 0 1px var(--encre),4px 4px 0 var(--encre)}
+  .bloc-pre .num,.bloc-pre .txt,.bloc-pre b,.bloc-pre::after{color:#fff}
+  .bloc-pre .txt{border-top-color:rgba(255,255,255,.5)}
+  .bloc:active{transform:translate(3px,3px);box-shadow:inset 0 0 0 1px var(--encre),1px 1px 0 var(--encre)}
+  @media(hover:hover){.bloc:hover{transform:translate(-2px,-2px);box-shadow:inset 0 0 0 1px var(--encre),6px 6px 0 var(--orange)}}
+  a.bouton,button.bouton{background:var(--encre);color:#fff;letter-spacing:.1em;font-weight:700}
+  a.bouton:active,button.bouton:active{background:var(--orange);color:#fff}
+  a.bouton.secondaire{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 1px var(--encre)}
+  .rubrique,.titre-section,.mois-bloc summary{border-top:2px solid var(--encre)}
+  .titre-section{color:var(--encre);letter-spacing:.24em;font-weight:600}
+  .titre-section::before{content:"";flex:none;width:9px;height:9px;background:var(--orange);align-self:center}
+  .rubrique h2,.mail h2,.pdf h2,.une .titre,.mois-bloc summary .nom,.sb .jour b{font-weight:400;letter-spacing:.04em}
+  .affiliation,.sb .jour span,.mois-bloc summary .nb{color:var(--gris)}
+  .carte-daron,.bon-plan-contenu,.archives,.une,.mail,.pdf{background:#fff;border:1px solid var(--encre);box-shadow:none}
+  .carte-daron .visuel-daron{background:#f1eee7}
+  .une{border-top:6px solid var(--encre)}
+  .une::before{background:var(--orange);color:#fff;border:0;font-weight:400;letter-spacing:.2em;font-size:11px;padding:4px 10px;transform:none;top:-6px;right:14px}
+  .une .al{border-top:1px solid rgba(22,18,15,.18)}
+  .une .al img{background:#f1eee7;border:1px solid rgba(22,18,15,.3)}
+  .une .date,.bon-plan-contenu p,.carte-daron p,.pdf p,.mail p.sous,.pdf .pdf-lien{color:var(--gris)}
+  .pdf .ico{background:var(--encre);color:#fff}.pdf .ico small{color:#b9b2a6}
+  .pdf{border-style:solid}
+  .fermer{color:var(--encre);border-bottom-color:var(--orange)}
+  .filtres button{color:var(--encre);border:1px solid var(--encre)}
+  .filtres button+button{border-left:0}
+  .filtres button.on{background:var(--encre);color:#fff}
+  .sb{border-top:1px solid rgba(22,18,15,.14)}
+  .sb .vig{background:#fff;border:1px solid rgba(22,18,15,.18);border-radius:2px}
+  .sb span.vig{background:#f1eee7}
+  .sb .excl{color:var(--gris);border:1px solid rgba(22,18,15,.4)}
+  .sb.passe .titre,.sb.passe .jour b{color:#9a9388}
+  footer{border-top:0;text-align:center;color:var(--gris);position:relative;padding-top:30px}
+  footer::before{content:"";position:absolute;left:16px;right:16px;top:0;height:10px;background:repeating-linear-gradient(135deg,#16120f 0 14px,#fbfaf7 14px 28px);border:1px solid #16120f}
+  footer a{color:var(--encre)!important}
+  .une a.bouton{white-space:normal;max-width:100%}
+  input,select,textarea{background:#fff;color:var(--encre);border:1px solid var(--encre)}
+  /* ===== LIQUID GLASS : verre dépoli, reflets, profondeur ===== */
+  body{background:transparent;position:relative}
+  body::before{content:"";position:fixed;inset:-10% -10% -10% -10%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 10%,rgba(179,32,42,.08),transparent 32%),radial-gradient(circle at 92% 26%,rgba(255,170,60,.09),transparent 34%),radial-gradient(circle at 25% 78%,rgba(60,96,210,.06),transparent 36%),radial-gradient(circle at 85% 90%,rgba(179,32,42,.05),transparent 32%)}
+  .blocs{gap:16px}
+  .bloc{border-radius:24px;overflow:hidden;background:rgba(255,255,255,.52);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);box-shadow:0 14px 34px rgba(22,18,15,.16),0 2px 6px rgba(22,18,15,.08),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.6);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+  .bloc::before{left:0;right:0;top:0;bottom:0;width:auto;height:auto;margin:0;border-radius:inherit;clip-path:none;box-shadow:none;background:radial-gradient(130% 75% at 8% 0,rgba(255,255,255,.9),rgba(255,255,255,0) 58%),linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.35) 50%,rgba(255,255,255,0) 60%);background-size:100% 100%,250% 100%;background-position:0 0,120% 0;pointer-events:none;transition:background-position .7s}
+  .bloc>*{position:relative}
+  .bloc .txt{border-top:1px solid rgba(22,18,15,.1)}
+  .bloc::after{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 2px 8px rgba(22,18,15,.15),inset 0 1px 0 #fff;color:var(--orange);right:12px;bottom:12px;font-size:15px;transition:transform .25s,background .25s}
+  .bloc-pre{background:linear-gradient(150deg,rgba(214,44,58,.92),rgba(136,16,28,.9));box-shadow:0 16px 36px rgba(179,32,42,.38),0 2px 6px rgba(22,18,15,.12),inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.25)}
+  .bloc-pre::before{background:radial-gradient(130% 75% at 8% 0,rgba(255,255,255,.5),rgba(255,255,255,0) 58%),linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.3) 50%,rgba(255,255,255,0) 60%);background-size:100% 100%,250% 100%;background-position:0 0,120% 0}
+  .bloc-pre::after{background:rgba(255,255,255,.28);color:#fff}
+  .bloc-pre .txt{border-top-color:rgba(255,255,255,.3)}
+  @media(hover:hover){.bloc:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 22px 44px rgba(22,18,15,.2),0 2px 6px rgba(22,18,15,.08),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.8)}.bloc-pre:hover{box-shadow:0 24px 46px rgba(179,32,42,.46),inset 0 1px 0 rgba(255,255,255,.6)}.bloc:hover::before{background-position:0 0,-30% 0}.bloc:hover::after{transform:translateX(3px)}}
+  .bloc:active{transform:scale(.97);box-shadow:0 6px 16px rgba(22,18,15,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+  .bloc-pre:active{box-shadow:0 6px 16px rgba(179,32,42,.4)}
+  .carte-daron,.bon-plan-contenu,.archives,.une,.mail,.pdf{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.75);border-radius:20px;box-shadow:0 12px 30px rgba(22,18,15,.12),inset 0 1px 0 rgba(255,255,255,.95)}
+  .une{border-top:1px solid rgba(255,255,255,.75)}
+  .une::before{border-radius:999px;top:-10px;box-shadow:0 4px 12px rgba(179,32,42,.4)}
+  .une .al img,.sb .vig,.carte-daron .visuel-daron{border-radius:10px}
+  a.bouton,button.bouton{border-radius:999px;background:linear-gradient(180deg,#4a423a,#16120f);box-shadow:0 6px 14px rgba(22,18,15,.28),inset 0 1px 0 rgba(255,255,255,.28);padding-inline:18px}
+  a.bouton:active,button.bouton:active{background:linear-gradient(180deg,#d62c3a,#8c1019);transform:scale(.97)}
+  .filtres{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:999px;padding:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 6px 16px rgba(22,18,15,.1)}
+  .filtres button{border:0;border-radius:999px;background:transparent}
+  .filtres button+button{border-left:0}
+  .filtres button.on{background:linear-gradient(180deg,#4a423a,#16120f);color:#fff;box-shadow:0 4px 10px rgba(22,18,15,.25)}
+  .pdf .ico{border-radius:16px}
+  .une a.bouton,.une .al a.bouton{display:inline-flex;align-items:center;gap:8px;width:auto;max-width:100%;min-height:40px;padding:9px 8px 9px 16px;font-size:11.5px;letter-spacing:.06em;white-space:nowrap;background:linear-gradient(180deg,#ff9a2e,#f2600c);color:#fff;box-shadow:0 8px 18px rgba(242,96,12,.4),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .2s,box-shadow .2s}
+  .une a.bouton::after{content:"\2192";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.95);color:#f2600c;font-size:13px;font-weight:700;transition:transform .2s}
+  .une a.bouton:active{transform:scale(.96);background:linear-gradient(180deg,#ff9a2e,#f2600c)}
+  @media(hover:hover){.une a.bouton:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(242,96,12,.48),inset 0 1px 0 rgba(255,255,255,.5)}.une a.bouton:hover::after{transform:translateX(2px)}}
+  /* ===== TRANSITIONS ===== */
+  @keyframes rise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes vt-out{to{opacity:0;transform:scale(.97) translateY(-10px);filter:blur(6px)}}
+  @keyframes vt-in{from{opacity:0;transform:scale(1.03) translateY(26px);filter:blur(8px)}}
+  ::view-transition-old(root){animation:.26s cubic-bezier(.4,0,.2,1) both vt-out}
+  ::view-transition-new(root){animation:.42s cubic-bezier(.2,.8,.2,1) both vt-in}
+  .bloc{animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+  .bloc:nth-child(2){animation-delay:.07s}.bloc:nth-child(3){animation-delay:.14s}.bloc:nth-child(4){animation-delay:.21s}
+  header h1,header>p{animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+  header>p{animation-delay:.08s}
+  body:not([data-vue="accueil"]) main>[data-page]>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards}
+  body:not([data-vue="accueil"]) main>[data-page]>*:nth-child(2){animation-delay:.06s}
+  body:not([data-vue="accueil"]) main>[data-page]>*:nth-child(3){animation-delay:.12s}
+  body:not([data-vue="accueil"]) main>[data-page]>*:nth-child(n+4){animation-delay:.18s}
+  .une .al{animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards}
+  .une .al:nth-of-type(2){animation-delay:.08s}.une .al:nth-of-type(3){animation-delay:.16s}.une .al:nth-of-type(4){animation-delay:.24s}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bloc,.carte-daron,.bon-plan-contenu,.archives,.une,.mail,.pdf{background:rgba(255,255,255,.92)}}
 </style>
 <noscript><style>.filtres{display:none}</style></noscript>
 <link rel="alternate" type="application/rss+xml" title="Alertes steelbook" href="feed.xml">
@@ -133,16 +255,43 @@
 </head>
 <body>
 <div class="bandeau"><span><b>4K ULTRA HD</b> + BLU-RAY</span><span>Sorties France</span></div>
+<div class="pellicule" aria-hidden="true"></div>
 <header>
   <h1>Radar Steelbook</h1>
   <p>Les sorties Steelbook 4K en France, les précommandes et les bons plans ciné du Daron.</p>
-  <nav class="raccourcis" aria-label="Accès rapides">
-    <a class="bouton" href="#vu-sur-le-daron">Sorties de la semaine</a>
-    <a class="bouton secondaire" href="#bons-plans-titre">Bons plans du Daron</a>
+  <nav class="blocs" aria-label="Accès rapides">
+    <a class="bloc bloc-pre" id="bloc-precommandes" href="#precommandes"><span class="num">01</span><b>Précommandes</b><span class="txt">Les précommandes ouvertes</span></a>
+    <a class="bloc" href="#semaine"><span class="num">02</span><b>Sorties de la semaine</b><span class="txt">Les steelbooks 4K de la semaine</span></a>
+    <a class="bloc" href="#calendrier"><span class="num">03</span><b>Calendrier</b><span class="txt">Toutes les dates de sortie</span></a>
+    <a class="bloc" href="#bons-plans"><span class="num">04</span><b>Bon plan du Daron</b><span class="txt">La sélection du Daron</span></a>
   </nav>
+  <a class="retour" href="#accueil" hidden>← Accueil</a>
+  <script>
+    (function(){
+      var VUES={precommandes:"precommandes",alertes:"precommandes","alertes-precommandes":"precommandes",semaine:"semaine","vu-sur-le-daron":"semaine",calendrier:"calendrier","bons-plans":"bons-plans","bons-plans-titre":"bons-plans","archives-bons-plans":"bons-plans"};
+      function vue(){var h=decodeURIComponent((location.hash||"").slice(1));return VUES[h]||"accueil";}
+      function appliquer(top){
+        var v=vue();document.body.setAttribute("data-vue",v);
+        var r=document.querySelector(".retour");if(r)r.hidden=(v==="accueil");
+        var s=document.getElementById("alertes-precommandes"),m=document.getElementById("precommandes-vide");
+        if(m)m.hidden=!(v==="precommandes"&&(!s||s.hidden));
+        if(top)window.scrollTo(0,0);
+      }
+      appliquer(false);
+      var calme=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.addEventListener("hashchange",function(){
+        if(document.startViewTransition&&!calme){document.startViewTransition(function(){appliquer(true);});}
+        else{appliquer(true);}
+      });
+      window.addEventListener("load",function(){appliquer(false);});
+      setTimeout(function(){appliquer(false);},1500);
+      setInterval(function(){var m=document.getElementById("precommandes-vide"),s=document.getElementById("alertes-precommandes");if(m&&vue()==="precommandes")m.hidden=!(!s||s.hidden);},2000);
+    })();
+  </script>
 </header>
 <main>
-  <section id="alertes-precommandes" class="une" aria-label="Alertes précommande" data-amazon-placement="precommandes" hidden>
+  <p id="precommandes-vide" class="vide" data-page="precommandes" hidden>Aucune précommande ouverte pour le moment. Retrouve les prochaines dates dans le <a href="#calendrier">calendrier des sorties</a>.</p>
+  <section id="alertes-precommandes" data-page="precommandes" class="une" aria-label="Alertes précommande" data-amazon-placement="precommandes" hidden>
     <div class="al" id="alerte-dune-trilogie" data-alerte-expiration="2026-12-20T12:34:15Z" hidden>
       <img src="images/steelbooks/dune-trilogie-collector.webp" alt="Visuel du coffret collector Dune : La trilogie" width="60">
       <div class="txt">
@@ -236,7 +385,7 @@
       });
     }
   </script>
-  <section class="vedettes" data-amazon-placement="vu_sur_le_daron" aria-labelledby="titre-vu">
+  <section class="vedettes" data-page="semaine" data-amazon-placement="vu_sur_le_daron" aria-labelledby="titre-vu">
     <div class="rubrique" id="vu-sur-le-daron">
       <h2 id="titre-vu">Sorties de la semaine</h2>
       <span class="affiliation">Liens affiliés Amazon</span>
@@ -246,14 +395,14 @@
     </div>
   </section>
 
-  <section class="bon-plan" aria-labelledby="bons-plans-titre" data-amazon-placement="bon_plan_vedette">
+  <section class="bon-plan" data-page="bons-plans" aria-labelledby="bons-plans-titre" data-amazon-placement="bon_plan_vedette">
     <h2 class="titre-section" id="bons-plans-titre">Les bons plans du Daron</h2>
     <div id="bon-plan-vedette">
       <a href="#archives-bons-plans">Parcourir les bons plans du Daron</a>
     </div>
   </section>
 
-  <section data-amazon-placement="calendrier" aria-labelledby="calendrier">
+  <section data-page="calendrier" data-amazon-placement="calendrier" aria-labelledby="calendrier">
   <h2 class="titre-section" id="calendrier">Calendrier des sorties</h2>
   <div class="filtres" role="group" aria-label="Filtrer le calendrier">
     <button type="button" class="on" data-f="avenir" aria-pressed="true">À venir</button>
@@ -341,9 +490,9 @@
 <!-- CATALOGUE-AUTO:FIN --></div>
   </section>
 
-  <div class="titre-section">Précommandes ouvertes</div>
+  <div class="titre-section" data-page="precommandes">Précommandes ouvertes</div>
   <!-- ALERTE-UNE : bloc géré à la main par Antho/Claude (alertes précommande). Ne JAMAIS supprimer ni modifier par la mise à jour automatique. Max 4 items, le plus récent en haut. Un item = <div class="al"> avec <img src="alertes/thumb-XXX.webp"> optionnel + <div class="txt"> (titre, date, bouton). -->
-  <div class="une">
+  <div class="une" data-page="precommandes">
     <div class="al">
       <img src="alertes/thumb-ginger-snaps.webp" alt="" loading="lazy">
       <div class="txt">
@@ -379,13 +528,13 @@
   </div>
   <!-- /ALERTE-UNE -->
 
-  <details class="archives" id="archives-bons-plans" data-amazon-placement="archives_bons_plans">
+  <details class="archives" id="archives-bons-plans" data-page="bons-plans" data-amazon-placement="archives_bons_plans">
     <summary>Voir les anciens bons plans</summary>
     <div id="bons-plans"></div>
   </details>
 
-  <div class="titre-section">Alerte par mail</div>
-  <section class="mail alertes">
+  <div class="titre-section" data-page="commun">Alerte par mail</div>
+  <section class="mail alertes" data-page="commun">
     <div class="mail-tete">
       <div class="txt">
         <h2>Ne rate plus aucune précommande</h2>
@@ -399,8 +548,8 @@
     </div>
   </section>
 
-  <div class="titre-section">Cadeau gratuit</div>
-  <section class="pdf">
+  <div class="titre-section" data-page="commun">Cadeau gratuit</div>
+  <section class="pdf" data-page="commun">
     <div class="ico">100<small>FILMS</small></div>
     <div class="txt">
       <h2>100 films à voir : la liste gratuite</h2>
