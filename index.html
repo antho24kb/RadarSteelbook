@@ -533,21 +533,6 @@
     <div id="bons-plans"></div>
   </details>
 
-  <div class="titre-section" data-page="commun">Alerte par mail</div>
-  <section class="mail alertes" data-page="commun">
-    <div class="mail-tete">
-      <div class="txt">
-        <h2>Ne rate plus aucune précommande</h2>
-        <p class="sous">Un seul mail par semaine, le vendredi à 19h. Pas de spam.</p>
-      </div>
-      <button type="button" class="bouton" id="ouvrir-mail" data-goatcounter-click="ouvrir-formulaire-mail" data-goatcounter-title="Ouvrir le formulaire mail">Je m'inscris</button>
-    </div>
-    <div id="form-mail" hidden>
-      <button type="button" class="fermer" id="fermer-mail" aria-label="Fermer le formulaire">Fermer ✕</button>
-      <iframe width="540" height="620" src="https://9158ec83.sibforms.com/v2/serve/MUIFAHd_Pk6CYkitmG2by5JsGAX_0h4N7ZXpTpwc_811hQqPBlmaREkqZTfI3GX3WssUDNS8qx5RWtOLVXAUDL3EazOBmNRvYNXHjc_vgvu9K88IEWpQkBTpVZjNoCqY95K4H0JItbeHBVe6XFlu5VJLwJzZ8SoLJusC4ay3NBLYjQsmt4OUqHbLCs8d4BHGYOX8S-4UsbHbRiPFlQ==" frameborder="0" scrolling="auto" allowfullscreen style="display:block;margin:0 auto;max-width:100%;border:0;background:#fff"></iframe>
-    </div>
-  </section>
-
   <div class="titre-section" data-page="commun">Cadeau gratuit</div>
   <section class="pdf" data-page="commun">
     <div class="ico">100<small>FILMS</small></div>
@@ -739,17 +724,6 @@ async function chargerSteelbooks() {
   }
 }
 
-const boutonMail = document.getElementById("ouvrir-mail");
-const formMail = document.getElementById("form-mail");
-boutonMail.addEventListener("click", () => {
-  formMail.hidden = false;
-  boutonMail.hidden = true;
-});
-document.getElementById("fermer-mail").addEventListener("click", () => {
-  formMail.hidden = true;
-  boutonMail.hidden = false;
-  boutonMail.closest(".mail").scrollIntoView({ block: "center" });
-});
 document.querySelectorAll(".filtres button").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".filtres button").forEach(x => {
