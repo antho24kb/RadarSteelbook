@@ -56,4 +56,4 @@
 
 - Semaine du 16 nov. : La Question du Daron du samedi 21 nov. publiée à 18h (demande d'Antho, exception ponctuelle ; le créneau habituel reste samedi 12h). Prochain thème en réserve : lecteur Blu-ray 4K.
 
-- Hub protégé : `index.html` est l'accueil Radar Steelbook (marqueur `HUB-RADAR`). Aucune tâche ni automatisation ne doit le remplacer par le guide cadeaux, qui vit dans `cadeaux-collectionneurs.html`. Avant toute publication du site : `node scripts/check-site.mjs` doit afficher 0 erreur.
+- Hub protégé : `index.html` est l'accueil Radar Steelbook (marqueur `HUB-RADAR`). Aucune tâche ni automatisation ne doit le remplacer par le guide cadeaux, qui vit dans `cadeaux-collectionneurs.html`. Après toute modification du hub, des alertes temporaires ou de leurs images : lancer `node scripts/sync-hub.mjs` (copie TikTok et JSON des alertes). Avant toute publication du site : `node scripts/check-site.mjs` doit afficher 0 erreur.

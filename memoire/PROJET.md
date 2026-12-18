@@ -6,7 +6,7 @@ Devenir « l'alerteur de steelbook » sur TikTok : prévenir dès qu'un steelboo
 ## Marques et canaux
 - Chaîne TikTok : **LE DARON** (100 % steelbooks). Sur les slides et vidéos, écrire « LE DARON ».
 - Site : https://antho24kb.github.io/RadarSteelbook/ (GitHub Pages, dépôt public `antho24kb/RadarSteelbook`)
-- Page principale (hub, accueil du site) : `index.html` (design sombre « étiquette vidéo », polices locales dans `fonts/`). `radar-steelbook.html` en est une copie exacte conservée pour les anciens liens (TikTok, flux RSS) : on modifie toujours `index.html`, puis on lance `node scripts/sync-hub.mjs`. Contrôle avant publication : `node scripts/check-site.mjs`.
+- Page principale (hub, accueil du site) : `index.html` (design sombre « étiquette vidéo », polices locales dans `fonts/`). `radar-steelbook.html` en est une copie exacte conservée pour les anciens liens (TikTok, flux RSS) : on modifie toujours `index.html`, puis on lance `node scripts/sync-hub.mjs`. Le script produit aussi `data/alertes-precommandes.json` depuis le bloc temporaire `alertes-precommandes` ; le navigateur le recharge sans cache. Ne jamais modifier ce JSON à la main. Contrôle avant publication : `node scripts/check-site.mjs`.
 - Page liste simple : `steelbook.html` (fond crème, steelbooks 4K avec logo Amazon actif)
 - Autres pages : `liste.html`, `merci-liste.html`, `psycho.html`, `cadeaux-collectionneurs.html` (guide cadeaux, ex-`index.html`, mis à jour chaque vendredi par une tâche planifiée), flux `feed.xml`
 - Alertes par e-mail : Brevo (formulaire « Alertes steelbook », double confirmation)

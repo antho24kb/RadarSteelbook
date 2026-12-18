@@ -143,6 +143,22 @@
 </header>
 <main>
   <section id="alertes-precommandes" class="une" aria-label="Alertes précommande" data-amazon-placement="precommandes" hidden>
+    <div class="al" id="alerte-dune-trilogie" data-alerte-expiration="2026-12-20T12:34:15Z" hidden>
+      <img src="images/steelbooks/dune-trilogie-collector.webp" alt="Visuel du coffret collector Dune : La trilogie" width="60">
+      <div class="txt">
+        <h2 class="titre">Alerte précommande · Dune : La trilogie</h2>
+        <div class="date">Coffret collector · 3 steelbooks 4K + maquette de l’ornithoptère · 169,99 € affichés le 16 décembre · Date de sortie à confirmer</div>
+        <a class="bouton" href="https://www.amazon.fr/dp/B0HW9SCM8M/ref=cm_sw_r_as_gl_api_gl_i_9E5S1QB4X3X2HHQ5SAA3?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=9e5a9ddff5ac71a3e25b74ca8c2da1ac&amp;gaOptInStatus=true" rel="sponsored nofollow noopener">Précommander sur Amazon</a>
+      </div>
+    </div>
+    <div class="al" id="alerte-dune" data-alerte-expiration="2026-12-20T12:34:15Z" hidden>
+      <img src="images/steelbooks/dune-troisieme-partie.webp" alt="Visuel provisoire du steelbook de Dune : Troisième partie" width="60">
+      <div class="txt">
+        <h2 class="titre">Alerte précommande · Dune : Troisième partie</h2>
+        <div class="date">Steelbook 4K Ultra HD + Blu-ray · 34,99 € affichés le 16 décembre · Date de sortie à confirmer</div>
+        <a class="bouton" href="https://www.amazon.fr/dp/B0HWB371R8/ref=cm_sw_r_as_gl_api_gl_i_Y6NQZBHVNFQVSGG91WGH?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=1b2db6341d9999b1d7506c08c874efe4&amp;gaOptInStatus=true" rel="sponsored nofollow noopener">Précommander sur Amazon</a>
+      </div>
+    </div>
     <div class="al" id="alerte-terminator" data-alerte-expiration="2026-12-19T12:25:00Z" hidden>
       <img src="images/steelbooks/terminator.webp" alt="Steelbook Terminator" width="60">
       <div class="txt">
@@ -151,37 +167,73 @@
         <a class="bouton" href="https://www.amazon.fr/dp/B0HNPYZWTY/ref=cm_sw_r_as_gl_api_gl_i_P3NEQM2VB2Z1V08A1DFB?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=fa5396d79d07cac6ba447f83a91610ae&amp;gaOptInStatus=true" rel="sponsored nofollow noopener">Précommander sur Amazon</a>
       </div>
     </div>
-    <div class="al" id="alerte-dune-trilogie" data-alerte-expiration="2026-12-18T10:47:06Z" hidden>
-      <img src="images/steelbooks/dune-trilogie-collector.webp" alt="Visuel provisoire du coffret collector Dune : La trilogie" width="60">
-      <div class="txt">
-        <h2 class="titre">Alerte précommande · Dune : La trilogie</h2>
-        <div class="date">Coffret collector · 3 steelbooks 4K + maquette de l’ornithoptère · 169,99 € affichés le 16 décembre · Date de sortie à confirmer</div>
-        <a class="bouton" href="https://www.amazon.fr/dp/B0HW9SCM8M/ref=cm_sw_r_as_gl_api_gl_i_9E5S1QB4X3X2HHQ5SAA3?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=9e5a9ddff5ac71a3e25b74ca8c2da1ac&amp;gaOptInStatus=true" rel="sponsored nofollow noopener">Précommander sur Amazon</a>
-      </div>
-    </div>
-    <div class="al" id="alerte-dune" data-alerte-expiration="2026-12-18T10:39:41Z" hidden>
-      <img src="images/steelbooks/dune-troisieme-partie.webp" alt="Visuel provisoire du steelbook de Dune : Troisième partie" width="60">
-      <div class="txt">
-        <h2 class="titre">Alerte précommande · Dune : Troisième partie</h2>
-        <div class="date">Steelbook 4K Ultra HD + Blu-ray · 34,99 € affichés le 16 décembre · Date de sortie à confirmer</div>
-        <a class="bouton" href="https://www.amazon.fr/dp/B0HWB371R8/ref=cm_sw_r_as_gl_api_gl_i_Y6NQZBHVNFQVSGG91WGH?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=1b2db6341d9999b1d7506c08c874efe4&amp;gaOptInStatus=true" rel="sponsored nofollow noopener">Précommander sur Amazon</a>
-      </div>
-    </div>
   </section>
   <script>
     {
       const bloc = document.getElementById("alertes-precommandes");
-      for (const alerte of bloc.querySelectorAll("[data-alerte-expiration]")) {
-        const restant = Date.parse(alerte.dataset.alerteExpiration) - Date.now();
-        if (restant > 0) {
-          bloc.hidden = false;
-          alerte.hidden = false;
-          setTimeout(() => {
-            alerte.hidden = true;
-            bloc.hidden = !bloc.querySelector("[data-alerte-expiration]:not([hidden])");
-          }, restant);
+      let minuteur;
+      let enCours = false;
+      let dernierChargement = 0;
+      let revision = null;
+      function afficherAlertes() {
+        clearTimeout(minuteur);
+        const maintenant = Date.now();
+        let prochaine = Infinity;
+        let active = false;
+        for (const alerte of bloc.querySelectorAll("[data-alerte-expiration]")) {
+          const restant = Date.parse(alerte.dataset.alerteExpiration) - maintenant;
+          alerte.hidden = !(restant > 0);
+          if (!alerte.hidden) {
+            active = true;
+            prochaine = Math.min(prochaine, restant);
+          }
+        }
+        bloc.hidden = !active;
+        if (Number.isFinite(prochaine)) minuteur = setTimeout(afficherAlertes, Math.min(prochaine, 2147483647));
+      }
+      async function chargerAlertes(force = false) {
+        if (enCours || (!force && Date.now() - dernierChargement < 30000)) return;
+        enCours = true;
+        dernierChargement = Date.now();
+        try {
+          const reponse = await fetch("data/alertes-precommandes.json?t=" + Date.now(), { cache: "no-store" });
+          if (!reponse.ok) throw new Error("Alertes indisponibles : " + reponse.status);
+          const donnees = await reponse.json();
+          if (typeof donnees.html !== "string" || typeof donnees.revision !== "string") throw new Error("Format des alertes invalide");
+          if (revision !== donnees.revision) {
+            // Fragment généré exclusivement depuis le bloc d'alertes du dépôt (même origine).
+            const modele = document.createElement("template");
+            modele.innerHTML = donnees.html;
+            const cartes = [...modele.content.children];
+            if (cartes.length > 4 || cartes.some(c => !c.matches("div.al[data-alerte-expiration]") || !Number.isFinite(Date.parse(c.dataset.alerteExpiration)) || !c.id) ||
+                new Set(cartes.map(c => c.id)).size !== cartes.length) throw new Error("Cartes d'alertes invalides");
+            // Les liens affiliés ne changent pas ; seules les URLs des images sont versionnées.
+            for (const img of modele.content.querySelectorAll("img[src]")) {
+              const url = new URL(img.getAttribute("src"), document.baseURI);
+              if (url.origin === location.origin) {
+                url.searchParams.set("v", donnees.revision);
+                img.src = url.href;
+              }
+            }
+            bloc.replaceChildren(modele.content);
+            revision = donnees.revision;
+          }
+        } catch (erreur) {
+          // En cas d'échec réseau, le HTML embarqué (ou le dernier chargement réussi) reste utilisable.
+          console.warn("Actualisation des alertes impossible.", erreur);
+        } finally {
+          enCours = false;
+          afficherAlertes();
         }
       }
+      afficherAlertes();
+      chargerAlertes(true);
+      window.addEventListener("pageshow", event => {
+        if (event.persisted) { afficherAlertes(); chargerAlertes(true); }
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) { afficherAlertes(); chargerAlertes(); }
+      });
     }
   </script>
   <section class="vedettes" data-amazon-placement="vu_sur_le_daron" aria-labelledby="titre-vu">
@@ -208,7 +260,7 @@
     <button type="button" data-f="dispo" aria-pressed="false">Déjà sortis</button>
   </div>
   <div id="liste"><!-- CATALOGUE-AUTO:DEBUT : zone générée depuis data/steelbooks.json par scripts/build-catalogue.mjs. Ne pas modifier à la main. -->
-<template data-version-catalogue="573881a2cba8"></template>
+<template data-version-catalogue="5eb766394aa8"></template>
 <details class="mois-bloc" open>
 <summary><span class="nom">novembre 2026</span><span class="nb">21 sorties</span></summary>
 <div class="sb" data-id="supergirl"><div class="jour"><b>4</b><span>nov</span></div><img class="vig" src="images/steelbooks/supergirl.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><div class="txt"><div class="titre">Supergirl</div><div class="date">4 novembre</div></div><a class="bouton" target="_blank" rel="noopener sponsored" href="https://www.amazon.fr/dp/B0H6XNWTVQ?tag=antho24kb-21">Voir sur Amazon</a></div>
@@ -437,6 +489,8 @@ function afficherStockAmazon(parent, item) {
 
 const liste = document.getElementById("liste");
 const listeStatique = liste.innerHTML;
+const versionCatalogue = liste.querySelector("[data-version-catalogue]")?.dataset.versionCatalogue;
+let catalogueEnCours = false;
 const aujourdhui = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date());
 const moisActuel = aujourdhui.slice(0, 7);
 /* Dès la date de sortie, un Steelbook passe dans « Déjà sortis ». La date ne donne aucune information sur le stock. */
@@ -516,20 +570,23 @@ function afficher(mode) {
   });
 }
 async function chargerSteelbooks() {
-  liste.innerHTML = '<p class="vide">Chargement du calendrier…</p>';
+  if (catalogueEnCours) return;
+  catalogueEnCours = true;
   try {
-    const version = liste.querySelector("[data-version-catalogue]")?.dataset.versionCatalogue;
-    const urlCatalogue = version ? "data/steelbooks.json?v=" + version : "data/steelbooks.json";
-    const reponse = await fetch(urlCatalogue);
+    // Le marqueur est lu avant toute modification du calendrier ; t rend la requête unique.
+    const urlCatalogue = "data/steelbooks.json?v=" + encodeURIComponent(versionCatalogue || "live") + "&t=" + Date.now();
+    const reponse = await fetch(urlCatalogue, { cache: "no-store" });
     if (!reponse.ok) throw new Error("Chargement impossible : " + reponse.status);
     const donnees = await reponse.json();
     if (!Array.isArray(donnees)) throw new Error("Le catalogue doit être une liste.");
     STEELBOOKS = donnees;
     afficherSortiesEnVedette();
-    afficher("avenir");
+    afficher(document.querySelector(".filtres button.on")?.dataset.f || "avenir");
   } catch (erreur) {
     console.error("Impossible de charger le catalogue des steelbooks.", erreur);
-    liste.innerHTML = listeStatique.includes('class="sb"') ? listeStatique : '<p class="vide">Le calendrier est momentanément indisponible.</p>';
+    if (!STEELBOOKS.length) liste.innerHTML = listeStatique.includes('class="sb"') ? listeStatique : '<p class="vide">Le calendrier est momentanément indisponible.</p>';
+  } finally {
+    catalogueEnCours = false;
   }
 }
 
@@ -568,6 +625,7 @@ document.addEventListener("click", (event) => {
 });
 
 chargerSteelbooks();
+window.addEventListener("pageshow", event => { if (event.persisted) chargerSteelbooks(); });
 </script>
 <script>
 /* BONS PLANS DU DARON : pour en ajouter un, copie une ligne en haut (le plus récent d'abord). Date AAAA-MM-JJ, titre, lien Amazon avec le tag antho24kb-21. */

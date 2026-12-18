@@ -24,6 +24,8 @@ const hub = html["index.html"];
 check(hub.includes("HUB-RADAR"), "index.html : marqueur HUB-RADAR présent");
 check(/<title>Radar Steelbook<\/title>/.test(hub) && !hub.includes("Guide cadeaux collectionneurs</h1>"), "index.html : c'est bien le hub Radar (pas le guide cadeaux)");
 check(hub === html["radar-steelbook.html"], "radar-steelbook.html : copie exacte de index.html");
+try { execFileSync("node", ["scripts/sync-hub.mjs", "--check"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); ok.push("alertes JSON et ancienne adresse TikTok synchronisées"); } catch (e) { errors.push("sync-hub --check : " + (e.stderr || e.message)); }
+check(/fetch\("data\/alertes-precommandes\.json\?t="[^\n]+cache: "no-store"/.test(hub), "alertes : chargement sans cache");
 
 // 2. Canonical
 const canon = (p) => (html[p].match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
@@ -37,7 +39,7 @@ for (const p of ["index.html", "cadeaux-collectionneurs.html"]) check((html[p].m
 for (const [label, re] of [
   ["GA4 (G-F6GG3ZWCWC)", /gtag\("config", "G-F6GG3ZWCWC"\)/], ["GoatCounter", /data-goatcounter=/], ["suivi amazon_click", /gtag\("event", "amazon_click"/],
   ["formulaire mail Brevo", /sibforms\.com/], ["flux RSS", /type="application\/rss\+xml"/], ["filtres du calendrier", /data-f="avenir"[\s\S]*data-f="dispo"/],
-  ["chargement data/steelbooks.json", /fetch\("data\/steelbooks\.json"\)/], ["bloc ALERTE-UNE", /<!-- ALERTE-UNE/], ["bons plans", /const BONS_PLANS/],
+  ["chargement data/steelbooks.json", /fetch\(urlCatalogue,\s*\{\s*cache:\s*"no-store"\s*\}\)/], ["bloc ALERTE-UNE", /<!-- ALERTE-UNE/], ["bons plans", /const BONS_PLANS/],
 ]) check(re.test(hub), "hub : " + label);
 const strip = (s) => s.replace(/<!-- HUB-RADAR[^>]*-->\n?/, "").replace(/<link rel="canonical"[^>]*>\n?/, "").replace(/<meta property="og:url"[^>]*>\n?/, "").replace(/ *<p><a href="steelbook\.html" style="color:inherit">[^\n]*<\/p>\n/, "");
 if (BASE_REF) check(strip(hub) === baseFile("radar-steelbook.html"), `hub : aucune autre différence avec radar-steelbook.html de ${BASE_REF} (contenu, alertes, scripts)`);
