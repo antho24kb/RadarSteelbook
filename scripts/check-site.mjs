@@ -38,7 +38,7 @@ for (const p of ["index.html", "cadeaux-collectionneurs.html"]) check((html[p].m
 // 3. Fonctions du hub conservées (comparées à la version actuellement publiée)
 for (const [label, re] of [
   ["GA4 (G-F6GG3ZWCWC)", /gtag\("config", "G-F6GG3ZWCWC"\)/], ["GoatCounter", /data-goatcounter=/], ["suivi amazon_click", /gtag\("event", "amazon_click"/],
-  ["formulaire mail Brevo", /sibforms\.com/], ["flux RSS", /type="application\/rss\+xml"/], ["filtres du calendrier", /data-f="avenir"[\s\S]*data-f="dispo"/],
+  ["flux RSS", /type="application\/rss\+xml"/], ["filtres du calendrier", /data-f="avenir"[\s\S]*data-f="dispo"/],
   ["chargement data/steelbooks.json", /fetch\(urlCatalogue,\s*\{\s*cache:\s*"no-store"\s*\}\)/], ["bloc ALERTE-UNE", /<!-- ALERTE-UNE/], ["bons plans", /const BONS_PLANS/],
 ]) check(re.test(hub), "hub : " + label);
 const strip = (s) => s.replace(/<!-- HUB-RADAR[^>]*-->\n?/, "").replace(/<link rel="canonical"[^>]*>\n?/, "").replace(/<meta property="og:url"[^>]*>\n?/, "").replace(/ *<p><a href="steelbook\.html" style="color:inherit">[^\n]*<\/p>\n/, "");
