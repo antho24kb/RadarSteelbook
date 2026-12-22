@@ -264,6 +264,11 @@
   .une a.bouton,.une .al a.bouton{font-size:10.4px;min-height:36px;padding:8px 7px 8px 14px}
   .une a.bouton::after{width:22px;height:22px;font-size:12px}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bloc,.carte-daron,.bon-plan-contenu,.archives,.une,.mail,.pdf{background:rgba(255,255,255,.92)}}
+  /* Vue précommandes : la liste complète remplace l'ancien bloc manuel. Elle ne s'affiche pas sur l'accueil. */
+  body[data-vue="accueil"] main>.liste-pre{display:none!important}
+  main>.ancien-pre,main>.une:not(#alertes-precommandes){display:none!important}
+  body[data-vue="precommandes"] main>#alertes-precommandes,body[data-vue="precommandes"] #precommandes-vide{display:none!important}
+  body #liste-precommandes a.bouton,body #alertes-precommandes a.bouton{background:#157a3a!important;color:#fff!important;box-shadow:0 8px 20px rgba(21,122,58,.28)!important}
   /* ===== ACCUEIL : produits visibles dès l'ouverture sur téléphone ===== */
   @media(max-width:679px){
     body[data-vue="accueil"] header{padding-block:14px 0}
@@ -540,7 +545,12 @@
 <!-- CATALOGUE-AUTO:FIN --></div>
   </section>
 
-  <div class="titre-section" data-page="precommandes">Précommandes ouvertes</div>
+  <div class="liste-pre" data-page="precommandes" data-amazon-placement="precommandes">
+    <div class="titre-section">Tous les steelbooks à précommander</div>
+    <div id="liste-precommandes"></div>
+  </div>
+
+  <div class="titre-section ancien-pre" data-page="precommandes">Précommandes ouvertes</div>
   <!-- ALERTE-UNE : bloc géré à la main par Antho/Claude (alertes précommande). Ne JAMAIS supprimer ni modifier par la mise à jour automatique. Max 4 items, le plus récent en haut. Un item = <div class="al"> avec <img src="alertes/thumb-XXX.webp"> optionnel + <div class="txt"> (titre, date, bouton). -->
   <div class="une" data-page="precommandes">
     <div class="al">
@@ -656,6 +666,21 @@ function afficherSortiesEnVedette() {
   if (cartes.length) document.getElementById("selection-daron").replaceChildren(...cartes);
 }
 
+/* Précommandes : pas encore sorti (ou sans date) et fiche produit Amazon directe, hors stock indisponible. */
+function afficherPrecommandes() {
+  const cible = document.getElementById("liste-precommandes");
+  const items = STEELBOOKS
+    .filter(s => (!s.date || s.date > aujourdhui) && /\/dp\/|amzn\.|link\.amazon/.test(s.lien || "") && !s.stock_amazon && s.distribution !== "fnac_exclusif")
+    .sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+  cible.replaceChildren(...items.map(s => {
+    const el = carte(s, aujourdhui);
+    const bouton = el.querySelector("a.bouton");
+    bouton.textContent = "Précommander sur Amazon";
+    bouton.setAttribute("aria-label", "Précommander " + s.titre + " sur Amazon");
+    return el;
+  }));
+}
+
 function afficherStockAmazon(parent, item) {
   const libelle = {
     rupture: "Rupture de stock sur Amazon",
@@ -762,6 +787,7 @@ async function chargerSteelbooks() {
     if (!Array.isArray(donnees)) throw new Error("Le catalogue doit être une liste.");
     STEELBOOKS = donnees;
     afficherSortiesEnVedette();
+    afficherPrecommandes();
     afficher(document.querySelector(".filtres button.on")?.dataset.f || "avenir");
   } catch (erreur) {
     console.error("Impossible de charger le catalogue des steelbooks.", erreur);
