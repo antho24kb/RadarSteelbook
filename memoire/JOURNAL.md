@@ -30,3 +30,4 @@
 - 2026-12-13 — ChatGPT : ajout de Narnia au calendrier du 16 décembre, liens Amazon directs pour Spider-Man : Brand New Day (steelbook B) et La Fin d’Oak Street, et ajout du Quiz Disney et de l’édition MinaLima aux Bons plans du Daron (tag antho24kb-21).
 - 2026-12-13 — ChatGPT : accueil mobile compact, rubrique Vu sur Le Daron et bon plan ciné en tête, calendrier remonté. Le calendrier indique les sorties passées sans déduire le stock ; les clics Amazon distinguent le produit et l’emplacement.
 - 2026-12-18 — ChatGPT : synchronisation de l'accueil et de l'ancienne URL TikTok, JSON des alertes généré par sync-hub, chargements sans cache et versionnement des images ; contrôle de synchronisation ajouté. Design et liens affiliés conservés.
+- 2026-12-22 — Claude : accueil mobile validé par Antho (précommandes et sortie de la semaine visibles dès l'ouverture, 4 rubriques compactes en haut) ; prix fixes retirés des alertes.

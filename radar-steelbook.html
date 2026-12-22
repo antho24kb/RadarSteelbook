@@ -35,9 +35,9 @@
   .retour{display:inline-block;margin-top:14px;font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--encre);padding:12px 0;min-height:44px}
   .retour[hidden]{display:none}
   body:not([data-vue="accueil"]) .blocs{display:none}
-  body[data-vue="accueil"] main>[data-page]{display:none!important}
-  body[data-vue]:not([data-vue="precommandes"]) main>[data-page="precommandes"]{display:none!important}
-  body[data-vue]:not([data-vue="semaine"]) main>[data-page="semaine"]{display:none!important}
+  body[data-vue="accueil"] main>[data-page]:not([data-page="semaine"]):not([data-page="precommandes"]){display:none!important}
+  body[data-vue]:not([data-vue="precommandes"]):not([data-vue="accueil"]) main>[data-page="precommandes"]{display:none!important}
+  body[data-vue]:not([data-vue="semaine"]):not([data-vue="accueil"]) main>[data-page="semaine"]{display:none!important}
   body[data-vue]:not([data-vue="calendrier"]) main>[data-page="calendrier"]{display:none!important}
   body[data-vue]:not([data-vue="bons-plans"]) main>[data-page="bons-plans"]{display:none!important}
   .blocs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
@@ -264,6 +264,24 @@
   .une a.bouton,.une .al a.bouton{font-size:10.4px;min-height:36px;padding:8px 7px 8px 14px}
   .une a.bouton::after{width:22px;height:22px;font-size:12px}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bloc,.carte-daron,.bon-plan-contenu,.archives,.une,.mail,.pdf{background:rgba(255,255,255,.92)}}
+  /* ===== ACCUEIL : produits visibles dès l'ouverture sur téléphone ===== */
+  @media(max-width:679px){
+    body[data-vue="accueil"] header{padding-block:14px 0}
+    body[data-vue="accueil"] header h1{font-size:30px}
+    body[data-vue="accueil"] header p{display:none}
+    body[data-vue="accueil"] .blocs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+    body[data-vue="accueil"] .bloc{min-height:56px;padding:8px 4px;border-radius:14px;justify-content:center;align-items:center;text-align:center}
+    body[data-vue="accueil"] .bloc .num,body[data-vue="accueil"] .bloc .txt,body[data-vue="accueil"] .bloc::after,body[data-vue="accueil"] .bloc::before{display:none}
+    body[data-vue="accueil"] .bloc b{font-size:clamp(8.5px,2.35vw,12px);letter-spacing:0}
+    body[data-vue="accueil"] .rubrique{margin-top:12px}
+    body[data-vue="accueil"] main .une::before{display:none}
+    body[data-vue="accueil"] .carte-daron .visuel-daron,body[data-vue="accueil"] .carte-daron img{height:64px}
+    body[data-vue="accueil"] main .une{margin-top:18px;padding-block:2px}
+    body[data-vue="accueil"] main .une .al{padding:9px 0;gap:10px}
+    body[data-vue="accueil"] main .une .titre{font-size:14px;margin:0;line-height:1.2}
+    body[data-vue="accueil"] main .une .date{font-size:10.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    body[data-vue="accueil"] main .une a.bouton{margin-top:6px;padding:7px 12px;min-height:36px;font-size:10.5px}
+  }
 </style>
 <noscript><style>.filtres{display:none}</style></noscript>
 <link rel="alternate" type="application/rss+xml" title="Alertes steelbook" href="feed.xml">
@@ -327,7 +345,7 @@
       <img src="images/steelbooks/dune-trilogie-collector.webp" alt="Visuel du coffret collector Dune : La trilogie" width="60">
       <div class="txt">
         <h2 class="titre">Alerte précommande · Dune : La trilogie</h2>
-        <div class="date">Coffret collector · 3 steelbooks 4K + maquette de l’ornithoptère · 169,99 € affichés le 16 décembre · Date de sortie à confirmer</div>
+        <div class="date">Coffret collector · 3 steelbooks 4K + maquette de l’ornithoptère · Date de sortie à confirmer</div>
         <a class="bouton" href="https://www.amazon.fr/dp/B0HW9SCM8M/ref=cm_sw_r_as_gl_api_gl_i_9E5S1QB4X3X2HHQ5SAA3?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=9e5a9ddff5ac71a3e25b74ca8c2da1ac&amp;gaOptInStatus=true" rel="sponsored nofollow noopener">Précommander sur Amazon</a>
       </div>
     </div>
@@ -335,7 +353,7 @@
       <img src="images/steelbooks/dune-troisieme-partie.webp" alt="Visuel provisoire du steelbook de Dune : Troisième partie" width="60">
       <div class="txt">
         <h2 class="titre">Alerte précommande · Dune : Troisième partie</h2>
-        <div class="date">Steelbook 4K Ultra HD + Blu-ray · 34,99 € affichés le 16 décembre · Date de sortie à confirmer</div>
+        <div class="date">Steelbook 4K Ultra HD + Blu-ray · Date de sortie à confirmer</div>
         <a class="bouton" href="https://www.amazon.fr/dp/B0HWB371R8/ref=cm_sw_r_as_gl_api_gl_i_Y6NQZBHVNFQVSGG91WGH?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=1b2db6341d9999b1d7506c08c874efe4&amp;gaOptInStatus=true" rel="sponsored nofollow noopener">Précommander sur Amazon</a>
       </div>
     </div>
@@ -343,7 +361,7 @@
       <img src="images/steelbooks/terminator.webp" alt="Steelbook Terminator" width="60">
       <div class="txt">
         <h2 class="titre">Alerte précommande · Terminator</h2>
-        <div class="date">Édition limitée Steelbook 4K Ultra HD + Blu-ray · 29,99 € affichés le 17 décembre · Date de sortie à confirmer</div>
+        <div class="date">Édition limitée Steelbook 4K Ultra HD + Blu-ray · Date de sortie à confirmer</div>
         <a class="bouton" href="https://www.amazon.fr/dp/B0HNPYZWTY/ref=cm_sw_r_as_gl_api_gl_i_P3NEQM2VB2Z1V08A1DFB?linkCode=ml1&amp;tag=antho24kb-21&amp;linkId=fa5396d79d07cac6ba447f83a91610ae&amp;gaOptInStatus=true" rel="sponsored nofollow noopener">Précommander sur Amazon</a>
       </div>
     </div>
