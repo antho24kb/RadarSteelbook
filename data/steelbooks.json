@@ -281,11 +281,19 @@
   },
   {
     "id": "terminator",
-    "date": "2026-12-21",
+    "date": "2027-01-13",
     "titre": "Terminator",
     "lien": "https://www.amazon.fr/dp/B0HNPYZWTY?tag=antho24kb-21",
     "description": "Le classique de James Cameron, en steelbook 4K.",
-    "image": "images/steelbooks/terminator.webp"
+    "image": "images/steelbooks/terminator.webp",
+    "statut_date": "annoncee",
+    "date_sources": [
+      {
+        "source": "Amazon.fr",
+        "valeur": "2027-01-13",
+        "vu_le": "2026-12-26"
+      }
+    ]
   },
   {
     "id": "a-i-intelligence-artificielle",
