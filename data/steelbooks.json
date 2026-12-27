@@ -416,6 +416,23 @@
     "image": "images/steelbooks/avatar-le-dernier-maitre-de-lair.webp"
   },
   {
+    "id": "la-malediction-de-la-dame-blanche",
+    "date": "2027-02-10",
+    "titre": "La Malédiction de la dame blanche",
+    "lien": "https://www.amazon.fr/dp/B0HSYLJSKR/ref=cm_sw_r_as_gl_api_gl_i_WWD4J9YXP400TM4C85J2?linkCode=ml1&tag=antho24kb-21&linkId=397d5ede9cb7281b0959d8252da2f73c&gaOptInStatus=true",
+    "description": "Steelbook 4K Ultra HD + Blu-ray, édition limitée. Visuel provisoire.",
+    "image": "images/steelbooks/la-malediction-de-la-dame-blanche.webp",
+    "statut_date": "annoncee",
+    "date_sources": [
+      {
+        "source": "Date indiquée par Antho (SteelbookPro)",
+        "valeur": "2027-02-10",
+        "vu_le": "2026-12-27",
+        "note": "Date prévue communiquée par Antho ; page SteelbookPro consultée indiquant 2027 sans date précise."
+      }
+    ]
+  },
+  {
     "id": "street-fighter-2026-steelbook-heros",
     "date": "2027-02-11",
     "titre": "Street Fighter (2026), steelbook Héros",
@@ -544,7 +561,8 @@
     "image": "images/steelbooks/dune-troisieme-partie.webp"
   },
   {
-    "id": "dune-trilogie-collector", "stock_amazon": "precommande_indisponible",
+    "id": "dune-trilogie-collector",
+    "stock_amazon": "precommande_indisponible",
     "date": null,
     "titre": "Dune : La trilogie (coffret collector)",
     "lien": "https://www.amazon.fr/dp/B0HW9SCM8M/ref=cm_sw_r_as_gl_api_gl_i_9E5S1QB4X3X2HHQ5SAA3?linkCode=ml1&tag=antho24kb-21&linkId=9e5a9ddff5ac71a3e25b74ca8c2da1ac&gaOptInStatus=true",
