@@ -35,7 +35,7 @@ const anneePeriode = (e) => (e.periode ? e.periode.slice(0, 4) : "");
 const etiquetteDate = (e) => (e.statut_date === "annoncee" ? "Date annoncée" : e.statut_date === "a_confirmer" ? `Date à confirmer${e.periode ? " · " + e.periode : ""}` : "");
 const fnac = (e) => e.distribution === "fnac_exclusif";
 const etiquetteStock = (e) => ({
-  rupture: "Rupture de stock sur Amazon",
+  rupture: "En rupture de stock sur Amazon",
   precommande_indisponible: "Précommande indisponible sur Amazon"
 })[e.stock_amazon];
 

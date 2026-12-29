@@ -13,7 +13,7 @@ const seenAsins = new Set();
 const seenImages = new Set();
 const imagePattern = /^images\/steelbooks\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
 // id et titre obligatoires ; date obligatoire (null seulement si statut_date vaut a_confirmer) ; lien obligatoire sauf distribution fnac_exclusif.
-const allowedKeys = ["id", "titre", "date", "lien", "description", "statut_date", "periode", "distribution", "conserver", "conserver_motif", "date_sources", "image"];
+const allowedKeys = ["id", "titre", "date", "lien", "description", "statut_date", "periode", "distribution", "conserver", "conserver_motif", "date_sources", "image", "stock_amazon"];
 const statuts = ["confirmee", "annoncee", "a_confirmer"];
 const distributions = ["amazon", "fnac_exclusif"];
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -64,6 +64,7 @@ for (const [index, entry] of entries.entries()) {
   }
 
   // Statut de la date : absent = comportement historique (date normale).
+  if (entry.stock_amazon !== undefined && !["rupture", "precommande_indisponible"].includes(entry.stock_amazon)) errors.push(`Ligne ${row} : stock_amazon invalide.`);
   const statut = entry.statut_date;
   if (statut !== undefined && !statuts.includes(statut)) errors.push(`Ligne ${row} : statut_date invalide (${statuts.join(", ")}).`);
   if (statut === "a_confirmer") {

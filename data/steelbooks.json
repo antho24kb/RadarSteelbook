@@ -313,43 +313,52 @@
   },
   {
     "id": "malfaisante-other-mommy",
-    "date": "2026-12-31",
+    "date": "2027-02-24",
     "titre": "Malfaisante (Other Mommy)",
     "lien": "https://www.amazon.fr/dp/B0HN35B7HL/ref=cm_sw_r_as_gl_api_gl_i_8BD5SE8492GF8KW5V55C?linkCode=ml1&tag=antho24kb-21&linkId=87b15542d5de6511478f5b88cf379450&gaOptInStatus=true",
     "description": "Steelbook 4K + Blu-ray limité, avec Jessica Chastain.",
-    "image": "images/steelbooks/malfaisante-other-mommy.webp"
+    "image": "images/steelbooks/malfaisante-other-mommy.webp",
+    "statut_date": "annoncee"
   },
   {
     "id": "mystic-river",
-    "date": "2026-12-31",
+    "date": null,
     "titre": "Mystic River",
     "lien": "https://www.amazon.fr/dp/B0HSYHRLT5?tag=antho24kb-21",
     "description": "Steelbook 4K.",
-    "image": "images/steelbooks/mystic-river.webp"
+    "image": "images/steelbooks/mystic-river.webp",
+    "statut_date": "a_confirmer",
+    "periode": "2027"
   },
   {
     "id": "sweeney-todd",
-    "date": "2026-12-31",
+    "date": null,
     "titre": "Sweeney Todd",
     "lien": "https://www.amazon.fr/dp/B0HTCGFHX5?tag=antho24kb-21",
     "description": "Steelbook 4K + Blu-ray, un film de Tim Burton avec Johnny Depp.",
-    "image": "images/steelbooks/sweeney-todd.webp"
+    "image": "images/steelbooks/sweeney-todd.webp",
+    "statut_date": "a_confirmer",
+    "periode": "2027"
   },
   {
     "id": "south-park",
-    "date": "2026-12-31",
+    "date": null,
     "titre": "South Park : Bigger, Longer & Uncut",
     "lien": "https://www.amazon.fr/dp/B0HTCDWF4Q?tag=antho24kb-21",
     "description": "Steelbook 4K + Blu-ray.",
-    "image": "images/steelbooks/south-park.webp"
+    "image": "images/steelbooks/south-park.webp",
+    "statut_date": "a_confirmer",
+    "periode": "2027"
   },
   {
     "id": "jackie-chan-dans-le-bronx",
-    "date": "2027-01-08",
+    "date": null,
     "titre": "Jackie Chan dans le Bronx",
     "lien": "https://www.amazon.fr/dp/B0HSYC8GK9?tag=antho24kb-21",
     "description": "Steelbook 4K.",
-    "image": "images/steelbooks/jackie-chan-dans-le-bronx.webp"
+    "image": "images/steelbooks/jackie-chan-dans-le-bronx.webp",
+    "statut_date": "a_confirmer",
+    "periode": "2027"
   },
   {
     "id": "ginger-snaps",
@@ -365,7 +374,8 @@
     "titre": "Resident Evil (2026)",
     "lien": "https://www.amazon.fr/dp/B0HKXZPTF2?tag=antho24kb-21",
     "description": "Steelbook 4K, sortie en France.",
-    "image": "images/steelbooks/resident-evil-2026.webp"
+    "image": "images/steelbooks/resident-evil-2026.webp",
+    "stock_amazon": "rupture"
   },
   {
     "id": "les-ensorceleuses-2",

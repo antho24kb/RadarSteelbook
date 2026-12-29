@@ -34,3 +34,5 @@
 - 2026-12-22 — Claude : validé par Antho : page Précommandes = tous les titres non sortis avec fiche Amazon (liste automatique, bouton vert « Précommander sur Amazon », retrait le jour de la sortie) ; ancien bloc manuel masqué (conservé dans le HTML).
 - 2026-12-22 — Claude : Dune La trilogie en rupture (signalé par Antho) : retirée des précommandes et de l'alerte d'accueil, mention « Précommande indisponible » au calendrier. Stock des autres titres non vérifié.
 - 2026-12-27 — Claude : alerte d'accueil Jackie Chan dans le Bronx (steelbook 4K, date de sortie à confirmer ; Amazon affiche une date provisoire) ajoutée sous La Malédiction de la dame blanche, nouveau lien affilié d'Antho, expiration 29/12.
+
+- 2026-12-29 — ChatGPT : rupture Amazon confirmée pour Resident Evil (2026), retiré des précommandes et conservé au calendrier. Date annoncée le 24 février pour Malfaisante ; dates à confirmer pour Mystic River, Sweeney Todd, South Park et Jackie Chan dans le Bronx.
