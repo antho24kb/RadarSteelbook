@@ -111,7 +111,8 @@
     "titre": "Les Ailes de l'enfer",
     "lien": "https://www.amazon.fr/dp/B0HLGX3TZ3?tag=antho24kb-21",
     "description": "L'action culte avec Nicolas Cage.",
-    "image": "images/steelbooks/les-ailes-de-lenfer.webp"
+    "image": "images/steelbooks/les-ailes-de-lenfer.webp",
+    "stock_amazon": "rupture"
   },
   {
     "id": "high-society",
@@ -228,7 +229,8 @@
     "titre": "Le Seigneur des anneaux : Les Anneaux de Pouvoir, saison 1",
     "lien": "https://www.amazon.fr/dp/B0HJFFZ7RN?tag=antho24kb-21",
     "description": "Steelbook 4K, sortie en France.",
-    "image": "images/steelbooks/le-seigneur-des-anneaux-les-anneaux-de-pouvoir-saison-1.webp"
+    "image": "images/steelbooks/le-seigneur-des-anneaux-les-anneaux-de-pouvoir-saison-1.webp",
+    "stock_amazon": "rupture"
   },
   {
     "id": "le-seigneur-des-anneaux-les-anneaux-de-pouvoir-saison-2",
@@ -277,7 +279,8 @@
     "titre": "Le Monde de Narnia : Chapitre 1",
     "lien": "https://www.amazon.fr/dp/B0HNXQWW96?tag=antho24kb-21",
     "description": "Le Lion, la Sorcière blanche et l’Armoire magique, en Steelbook 4K UHD + Blu-ray.",
-    "image": "images/steelbooks/le-monde-de-narnia-chapitre-1.webp"
+    "image": "images/steelbooks/le-monde-de-narnia-chapitre-1.webp",
+    "stock_amazon": "rupture"
   },
   {
     "id": "terminator",
@@ -381,7 +384,7 @@
     "id": "les-ensorceleuses-2",
     "date": "2027-01-27",
     "titre": "Les Ensorceleuses 2",
-    "lien": "https://www.amazon.fr/s?k=Les%20Ensorceleuses%202%204K%20steelbook&tag=antho24kb-21",
+    "lien": "https://www.amazon.fr/dp/B0HJ6RTNBR?tag=antho24kb-21",
     "description": "Steelbook 4K, sortie en France.",
     "image": "images/steelbooks/les-ensorceleuses-2.webp"
   },
@@ -397,7 +400,7 @@
     "id": "trainspotting",
     "date": "2027-02-03",
     "titre": "Trainspotting",
-    "lien": "https://www.amazon.fr/s?k=Trainspotting%204K%20steelbook&tag=antho24kb-21",
+    "lien": "https://www.amazon.fr/dp/B0HL733WJG?tag=antho24kb-21",
     "description": "Steelbook 4K, sortie en France.",
     "image": "images/steelbooks/trainspotting.webp"
   },
@@ -413,7 +416,7 @@
     "id": "twister",
     "date": "2027-02-03",
     "titre": "Twister",
-    "lien": "https://www.amazon.fr/s?k=Twister%204K%20steelbook&tag=antho24kb-21",
+    "lien": "https://www.amazon.fr/dp/B0D7DC7SJ5?tag=antho24kb-21",
     "description": "Steelbook 4K, sortie en France.",
     "image": "images/steelbooks/twister.webp"
   },
@@ -421,7 +424,7 @@
     "id": "avatar-le-dernier-maitre-de-lair",
     "date": "2027-02-10",
     "titre": "Avatar : Le Dernier maître de l'air",
-    "lien": "https://www.amazon.fr/s?k=Avatar%20Aang%20Le%20Dernier%20maitre%20de%20l%20air%204K%20steelbook&tag=antho24kb-21",
+    "lien": "https://www.amazon.fr/dp/B0HNTP1112?tag=antho24kb-21",
     "description": "Steelbook 4K, sortie en France.",
     "image": "images/steelbooks/avatar-le-dernier-maitre-de-lair.webp"
   },
@@ -454,7 +457,7 @@
     "id": "street-fighter-2026-steelbook-vilains",
     "date": "2027-02-11",
     "titre": "Street Fighter (2026), steelbook Vilains",
-    "lien": "https://www.amazon.fr/s?k=Street%20Fighter%202026%204K%20steelbook%20Vilains&tag=antho24kb-21",
+    "lien": "https://www.amazon.fr/dp/B0HNTNCNVQ?tag=antho24kb-21",
     "description": "Steelbook 4K, sortie en France.",
     "image": "images/steelbooks/street-fighter-2026-steelbook-vilains.webp"
   },
@@ -494,7 +497,7 @@
     "id": "star-trek-original-collection",
     "date": "2027-03-24",
     "titre": "Star Trek Original Collection",
-    "lien": "https://www.amazon.fr/s?k=Star%20Trek%20Original%20Collection%204K%20steelbook&tag=antho24kb-21",
+    "lien": "https://www.amazon.fr/dp/B0HJ6S99J3?tag=antho24kb-21",
     "description": "Coffret avec steelbook 4K, sortie en France.",
     "image": "images/steelbooks/star-trek-original-collection.webp",
     "statut_date": "annoncee",
@@ -510,7 +513,7 @@
     "id": "retour-a-silent-hill-collector-steelbook",
     "date": null,
     "titre": "Retour à Silent Hill (collector steelbook)",
-    "lien": "https://www.amazon.fr/s?k=Retour%20a%20Silent%20Hill%204K%20collector%20steelbook&tag=antho24kb-21",
+    "lien": "https://www.amazon.fr/dp/B0GQVL9L3W?tag=antho24kb-21",
     "description": "Steelbook 4K, sortie en France.",
     "statut_date": "a_confirmer",
     "periode": "2027",
