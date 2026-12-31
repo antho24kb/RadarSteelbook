@@ -40,6 +40,14 @@
   body[data-vue]:not([data-vue="semaine"]):not([data-vue="accueil"]) main>[data-page="semaine"]{display:none!important}
   body[data-vue]:not([data-vue="calendrier"]) main>[data-page="calendrier"]{display:none!important}
   body[data-vue]:not([data-vue="bons-plans"]) main>[data-page="bons-plans"]{display:none!important}
+  body[data-vue]:not([data-vue="sous-cotes"]) main>[data-page="sous-cotes"]{display:none!important}
+  .blocs .bloc-cote{grid-column:1/-1;min-height:0}
+  .cote{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .cote li{background:var(--papier);box-shadow:inset 0 0 0 3px var(--encre);padding:14px;border-radius:14px}
+  .cote h3{margin:0 0 4px;font:400 18px/1.15 var(--noir);text-transform:uppercase}
+  .cote p{margin:0 0 10px;font-size:14px;color:var(--gris)}
+  .cote a.bouton{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:#157a3a;color:#fff;text-decoration:none;font-weight:700}
+  .cote .bientot{font-family:var(--mono);font-size:12px;text-transform:uppercase}
   .blocs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
   .bloc{display:flex;flex-direction:column;gap:6px;min-height:118px;padding:12px;background:var(--papier);color:var(--encre);text-decoration:none;box-shadow:inset 0 0 0 3px var(--encre);position:relative}
   .bloc .num{font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.1em;color:var(--bleu)}
@@ -278,6 +286,7 @@
     body[data-vue="accueil"] .bloc{min-height:56px;padding:8px 4px;border-radius:14px;justify-content:center;align-items:center;text-align:center}
     body[data-vue="accueil"] .bloc .num,body[data-vue="accueil"] .bloc .txt,body[data-vue="accueil"] .bloc::after,body[data-vue="accueil"] .bloc::before{display:none}
     body[data-vue="accueil"] .bloc b{font-size:clamp(8.5px,2.35vw,12px);letter-spacing:0}
+    body[data-vue="accueil"] .blocs .bloc-cote{min-height:44px}
     body[data-vue="accueil"] .rubrique{margin-top:12px}
     body[data-vue="accueil"] main .une::before{display:none}
     body[data-vue="accueil"] .carte-daron .visuel-daron,body[data-vue="accueil"] .carte-daron img{height:64px}
@@ -310,11 +319,12 @@
     <a class="bloc" href="#semaine"><span class="num">02</span><b>Sorties de la semaine</b><span class="txt">Les steelbooks 4K de la semaine</span></a>
     <a class="bloc" href="#calendrier"><span class="num">03</span><b>Calendrier</b><span class="txt">Toutes les dates de sortie</span></a>
     <a class="bloc" href="#bons-plans"><span class="num">04</span><b>Bon plan du Daron</b><span class="txt">La sélection du Daron</span></a>
+    <a class="bloc bloc-cote" href="#sous-cotes"><span class="num">05</span><b>5 films sous-cotés</b><span class="txt">La sélection de la vidéo du vendredi</span></a>
   </nav>
   <a class="retour" href="#accueil" hidden>← Accueil</a>
   <script>
     (function(){
-      var VUES={precommandes:"precommandes",alertes:"precommandes","alertes-precommandes":"precommandes",semaine:"semaine","vu-sur-le-daron":"semaine",calendrier:"calendrier","bons-plans":"bons-plans","bons-plans-titre":"bons-plans","archives-bons-plans":"bons-plans"};
+      var VUES={precommandes:"precommandes",alertes:"precommandes","alertes-precommandes":"precommandes",semaine:"semaine","vu-sur-le-daron":"semaine",calendrier:"calendrier","bons-plans":"bons-plans","bons-plans-titre":"bons-plans","archives-bons-plans":"bons-plans","sous-cotes":"sous-cotes"};
       function vue(){var h=decodeURIComponent((location.hash||"").slice(1));return VUES[h]||"accueil";}
       function appliquer(top){
         var v=vue();document.body.setAttribute("data-vue",v);
@@ -601,6 +611,41 @@
     <summary>Voir les anciens bons plans</summary>
     <div id="bons-plans"></div>
   </details>
+
+  <!-- SOUS-COTES : les 5 films de la vidéo du vendredi. Liens fournis par Antho, en rel="noopener sponsored nofollow". -->
+  <section id="sous-cotes" data-page="sous-cotes" data-amazon-placement="sous_cotes" aria-labelledby="titre-cote">
+    <div class="rubrique">
+      <h2 id="titre-cote">5 films sous-cotés</h2>
+      <span class="affiliation">Liens affiliés Amazon</span>
+    </div>
+    <ol class="cote">
+      <li data-film="moon">
+        <h3>Moon (2009)</h3>
+        <p>Sam Rockwell, seul sur la Lune.</p>
+        <span class="bientot">Lien bientôt disponible</span>
+      </li>
+      <li data-film="convoi">
+        <h3>Le Convoi de la peur (1977)</h3>
+        <p>Friedkin, deux camions de nitroglycérine et la jungle.</p>
+        <span class="bientot">Lien bientôt disponible</span>
+      </li>
+      <li data-film="dredd">
+        <h3>Dredd (2012)</h3>
+        <p>Karl Urban enfermé dans une tour sous contrôle d'un gang.</p>
+        <span class="bientot">Lien bientôt disponible</span>
+      </li>
+      <li data-film="master">
+        <h3>Master and Commander (2003)</h3>
+        <p>Russell Crowe en chasse sur les mers.</p>
+        <span class="bientot">Lien bientôt disponible</span>
+      </li>
+      <li data-film="upgrade">
+        <h3>Upgrade (2018)</h3>
+        <p>Une puce répare son corps, puis prend les commandes.</p>
+        <span class="bientot">Lien bientôt disponible</span>
+      </li>
+    </ol>
+  </section>
 
   <div class="titre-section" data-page="commun">Cadeau gratuit</div>
   <section class="pdf" data-page="commun">
