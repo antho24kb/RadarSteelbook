@@ -174,11 +174,11 @@
   },
   {
     "id": "loeuf-de-lange-steelbook-4k",
-    "date": "2026-12-01",
+    "date": null,
     "titre": "L'Oeuf de l'ange (steelbook 4K)",
-    "lien": "https://www.amazon.fr/s?k=L%20Oeuf%20de%20l%20ange%204K%20steelbook&tag=antho24kb-21",
+    "lien": "https://www.amazon.fr/dp/B0HKCG8WSP?tag=antho24kb-21",
     "description": "Steelbook 4K, sortie en France.",
-    "statut_date": "annoncee",
+    "statut_date": "a_confirmer",
     "conserver": true,
     "conserver_motif": "deux éditions distinctes conservées au catalogue (steelbook 4K et collector Spéciale Fnac)",
     "date_sources": [
@@ -189,7 +189,8 @@
         "note": "« Sortie (prochainement) », fiche lue en direct"
       }
     ],
-    "image": "images/steelbooks/loeuf-de-lange-steelbook-4k.webp"
+    "image": "images/steelbooks/loeuf-de-lange-steelbook-4k.webp",
+    "periode": "2027"
   },
   {
     "id": "le-dernier-combat",
@@ -254,7 +255,8 @@
     "titre": "Spider-Man : Brand New Day (steelbook B)",
     "lien": "https://www.amazon.fr/dp/B0HLH6KH3L?tag=antho24kb-21",
     "description": "Steelbook 4K, sortie en France.",
-    "image": "images/steelbooks/spider-man-brand-new-day-steelbook-b.webp"
+    "image": "images/steelbooks/spider-man-brand-new-day-steelbook-b.webp",
+    "stock_amazon": "rupture"
   },
   {
     "id": "la-fin-doak-street",
@@ -406,11 +408,13 @@
   },
   {
     "id": "king-kong",
-    "date": "2027-02-03",
+    "date": null,
     "titre": "King Kong",
-    "lien": "https://www.amazon.fr/s?k=King%20Kong%204K%20steelbook&tag=antho24kb-21",
+    "lien": "https://www.amazon.fr/dp/B0HW2QGY2Z?tag=antho24kb-21",
     "description": "Steelbook 4K, sortie en France.",
-    "image": "images/steelbooks/king-kong.webp"
+    "image": "images/steelbooks/king-kong.webp",
+    "statut_date": "a_confirmer",
+    "periode": "2027"
   },
   {
     "id": "twister",
