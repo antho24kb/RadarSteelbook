@@ -276,10 +276,9 @@
   .une a.bouton,.une .al a.bouton{font-size:10.4px;min-height:36px;padding:8px 7px 8px 14px}
   .une a.bouton::after{width:22px;height:22px;font-size:12px}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bloc,.carte-daron,.bon-plan-contenu,.archives,.une,.mail,.pdf{background:rgba(255,255,255,.92)}}
-  /* Vue précommandes : la liste complète remplace l'ancien bloc manuel. Elle ne s'affiche pas sur l'accueil. */
-  body[data-vue="accueil"] main>.liste-pre{display:none!important}
+  /* Accueil et vue précommandes : la liste complète, triée par date, passe en premier et remplace l'ancien bloc manuel. */
   main>.ancien-pre,main>.une:not(#alertes-precommandes){display:none!important}
-  body[data-vue="precommandes"] main>#alertes-precommandes,body[data-vue="precommandes"] #precommandes-vide{display:none!important}
+  body[data-vue="precommandes"] main>#alertes-precommandes,body[data-vue="accueil"] main>#alertes-precommandes,body[data-vue="precommandes"] #precommandes-vide{display:none!important}
   body #liste-precommandes a.bouton,body #alertes-precommandes a.bouton{background:#157a3a!important;color:#fff!important;box-shadow:0 8px 20px rgba(21,122,58,.28)!important}
   /* ===== ACCUEIL : produits visibles dès l'ouverture sur téléphone ===== */
   @media(max-width:679px){
@@ -350,6 +349,10 @@
   </script>
 </header>
 <main>
+  <div class="liste-pre" data-page="precommandes" data-amazon-placement="precommandes">
+    <div class="titre-section">Tous les steelbooks à précommander</div>
+    <div id="liste-precommandes"></div>
+  </div>
   <p id="precommandes-vide" class="vide" data-page="precommandes" hidden>Aucune précommande ouverte pour le moment. Retrouve les prochaines dates dans le <a href="#calendrier">calendrier des sorties</a>.</p>
   <section id="alertes-precommandes" data-page="precommandes" class="une" aria-label="Alertes précommande" data-amazon-placement="precommandes" hidden>
     <div class="al" id="alerte-la-malediction-de-la-dame-blanche" data-alerte-expiration="2026-12-29T09:24:49Z" hidden>
@@ -567,11 +570,6 @@
 </details>
 <!-- CATALOGUE-AUTO:FIN --></div>
   </section>
-
-  <div class="liste-pre" data-page="precommandes" data-amazon-placement="precommandes">
-    <div class="titre-section">Tous les steelbooks à précommander</div>
-    <div id="liste-precommandes"></div>
-  </div>
 
   <div class="titre-section ancien-pre" data-page="precommandes">Précommandes ouvertes</div>
   <!-- ALERTE-UNE : bloc géré à la main par Antho/Claude (alertes précommande). Ne JAMAIS supprimer ni modifier par la mise à jour automatique. Max 4 items, le plus récent en haut. Un item = <div class="al"> avec <img src="alertes/thumb-XXX.webp"> optionnel + <div class="txt"> (titre, date, bouton). -->
