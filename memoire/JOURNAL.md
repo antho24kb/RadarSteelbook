@@ -37,4 +37,3 @@
 
 - 2026-12-29 — ChatGPT : rupture Amazon confirmée pour Resident Evil (2026), retiré des précommandes et conservé au calendrier. Date annoncée le 24 février pour Malfaisante ; dates à confirmer pour Mystic River, Sweeney Todd, South Park et Jackie Chan dans le Bronx.
 - 2026-12-30 — ChatGPT : ruptures Amazon confirmées pour Les Ailes de l’enfer, Les Anneaux de Pouvoir saison 1 et Narnia chapitre 1. Sept liens de recherche remplacés par les fiches exactes de précommandes déjà suivies.
-- 2027-01-02 — Claude : veille automatique des précommandes (source 4k-ultra-hd.fr, logo Amazon actif). Dix steelbooks en précommande absents du catalogue ajoutés avec fiche Amazon directe (tag antho24kb-21) ; dates reprises de la source (« annoncée ») ou à confirmer. Outils hors dépôt, dans les fichiers du projet (veille/).
