@@ -5,7 +5,7 @@
 // Sans --base, ces contrôles de comparaison sont simplement ignorés (ils n'ont de sens que pour une migration).
 import { readFile, access } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
-const BASE = "https://antho24kb.github.io/RadarSteelbook/";
+const BASE = "https://daronsteelbook.com/";
 const read = (p) => readFile(new URL("../" + p, import.meta.url), "utf8");
 const errors = []; const ok = [];
 const arg = process.argv.slice(2).find((a) => a.startsWith("--base=")) ?? (process.argv.includes("--base") ? "--base=" + process.argv[process.argv.indexOf("--base") + 1] : null);
@@ -22,7 +22,7 @@ const html = {}; for (const p of pages) html[p] = await read(p);
 // 1. Hub protégé
 const hub = html["index.html"];
 check(hub.includes("HUB-RADAR"), "index.html : marqueur HUB-RADAR présent");
-check(/<title>Radar Steelbook<\/title>/.test(hub) && !hub.includes("Guide cadeaux collectionneurs</h1>"), "index.html : c'est bien le hub Radar (pas le guide cadeaux)");
+check(/<title>Daron Steelbook<\/title>/.test(hub) && !hub.includes("Guide cadeaux collectionneurs</h1>"), "index.html : c'est bien le hub Radar (pas le guide cadeaux)");
 check(hub === html["radar-steelbook.html"], "radar-steelbook.html : copie exacte de index.html");
 try { execFileSync("node", ["scripts/sync-hub.mjs", "--check"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); ok.push("alertes JSON et ancienne adresse TikTok synchronisées"); } catch (e) { errors.push("sync-hub --check : " + (e.stderr || e.message)); }
 check(/fetch\("data\/alertes-precommandes\.json\?t="[^\n]+cache: "no-store"/.test(hub), "alertes : chargement sans cache");
@@ -46,9 +46,9 @@ if (BASE_REF) check(strip(hub) === baseFile("radar-steelbook.html"), `hub : aucu
 
 // 4. Guide cadeaux conservé
 const guide = html["cadeaux-collectionneurs.html"];
-check(/<title>Guide cadeaux collectionneurs<\/title>/.test(guide) && /<h1>Guide cadeaux collectionneurs<\/h1>/.test(guide) && guide.includes('href="index.html">← Radar Steelbook</a>'), "cadeaux-collectionneurs.html : c'est bien le guide cadeaux, avec son lien retour vers le hub");
+check(/<title>Guide cadeaux collectionneurs<\/title>/.test(guide) && /<h1>Guide cadeaux collectionneurs<\/h1>/.test(guide) && guide.includes('href="index.html">← Daron Steelbook</a>'), "cadeaux-collectionneurs.html : c'est bien le guide cadeaux, avec son lien retour vers le hub");
 if (BASE_REF) {
-  const g = guide.replace(/<link rel="canonical"[^>]*>\n?/, "").replace('<p><a href="index.html">← Radar Steelbook</a></p>\n', "");
+  const g = guide.replace(/<link rel="canonical"[^>]*>\n?/, "").replace('<p><a href="index.html">← Daron Steelbook</a></p>\n', "");
   check(g === baseFile("index.html"), `cadeaux-collectionneurs.html : contenu identique à index.html de ${BASE_REF} (+ canonical et lien retour)`);
 }
 
