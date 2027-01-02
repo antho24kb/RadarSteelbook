@@ -1,0 +1,19 @@
+name: Test réveil Claude (temporaire)
+on:
+  push:
+    branches: [claude/project-thread-h9iort]
+    paths: [.github/workflows/test-reveil.yml]
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          URL: ${{ secrets.CLAUDE_FIRE_URL }}
+          TOKEN: ${{ secrets.CLAUDE_FIRE_TOKEN }}
+        run: |
+          echo "::notice::url=$([ -n "$URL" ] && echo presente || echo absente) jeton=$([ -n "$TOKEN" ] && echo present || echo absent)"
+          case "$URL" in https://api.anthropic.com/v1/claude_code/routines/*/fire) ;; *) echo "::error::adresse inattendue"; exit 1;; esac
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL" -H "Authorization: Bearer $TOKEN" -H 'anthropic-beta: experimental-cc-routine-2026-04-01' -H 'anthropic-version: 2023-06-01' -H 'Content-Type: application/json' -d '{"text":"Test de liaison du robot, rien à signaler à Antho."}')
+          echo "::notice::reponse=$code"; [ "$code" = 200 ]
