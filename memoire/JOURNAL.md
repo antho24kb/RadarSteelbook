@@ -37,3 +37,4 @@
 
 - 2026-12-29 — ChatGPT : rupture Amazon confirmée pour Resident Evil (2026), retiré des précommandes et conservé au calendrier. Date annoncée le 24 février pour Malfaisante ; dates à confirmer pour Mystic River, Sweeney Todd, South Park et Jackie Chan dans le Bronx.
 - 2026-12-30 — ChatGPT : ruptures Amazon confirmées pour Les Ailes de l’enfer, Les Anneaux de Pouvoir saison 1 et Narnia chapitre 1. Sept liens de recherche remplacés par les fiches exactes de précommandes déjà suivies.
+- 2027-01-02 — Claude : le site s'appelle Daron Steelbook (adresse daronsteelbook.com) ; accueil ordinateur avec précommandes en affiches et menu présent sur toutes les pages ; « Bon plan du Daron » retiré du menu (l'ancien lien #bons-plans marche toujours), remplacé par « Films sous-cotés » ; nouvelle page « Ce soir, on regarde quoi ? » (#ce-soir, tirage au sort automatique depuis le catalogue).

@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<!-- HUB-RADAR : page d'accueil Radar Steelbook. Ne jamais la remplacer par le guide cadeaux (voir cadeaux-collectionneurs.html). Copie synchronisée : radar-steelbook.html (node scripts/sync-hub.mjs). -->
+<!-- HUB-RADAR : page d'accueil Daron Steelbook. Ne jamais la remplacer par le guide cadeaux (voir cadeaux-collectionneurs.html). Copie synchronisée : radar-steelbook.html (node scripts/sync-hub.mjs). -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="zK1XLHCO5_cSuV4EH6Y9c4ycGTpkrX2NiCouYlZyi5w" />
-<title>Radar Steelbook</title>
+<title>Daron Steelbook</title>
 <meta name="description" content="Les sorties de steelbooks 4K, par date, et l'alerte précommande par mail.">
-<link rel="canonical" href="https://antho24kb.github.io/RadarSteelbook/">
-<meta property="og:url" content="https://antho24kb.github.io/RadarSteelbook/">
-<meta property="og:title" content="Radar Steelbook">
+<link rel="canonical" href="https://daronsteelbook.com/">
+<meta property="og:url" content="https://daronsteelbook.com/">
+<meta property="og:title" content="Daron Steelbook">
 <meta property="og:description" content="Les sorties de steelbooks 4K, par date, et l'alerte précommande par mail.">
 <meta name="theme-color" content="#16120f">
 <link rel="preload" href="fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,6 +32,7 @@
   header{padding-block:22px 4px}
   h1{margin:0;font:400 clamp(36px,9vw,66px)/.95 var(--noir);letter-spacing:-.03em;text-transform:uppercase}
   header p{margin:10px 0 0;font-size:16px;max-width:36em}
+  h1 a{color:inherit;text-decoration:none}
   .retour{display:inline-block;margin-top:14px;font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--encre);padding:12px 0;min-height:44px}
   .retour[hidden]{display:none}
   body:not([data-vue="accueil"]) .blocs{display:none}
@@ -41,7 +42,17 @@
   body[data-vue]:not([data-vue="calendrier"]) main>[data-page="calendrier"]{display:none!important}
   body[data-vue]:not([data-vue="bons-plans"]) main>[data-page="bons-plans"]{display:none!important}
   body[data-vue]:not([data-vue="sous-cotes"]) main>[data-page="sous-cotes"]{display:none!important}
+  body[data-vue]:not([data-vue="ce-soir"]) main>[data-page="ce-soir"]{display:none!important}
   .blocs .bloc-cote{grid-column:1/-1;min-height:0}
+  .tirage{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 16px;text-align:center;background:#fff;border-radius:20px;box-shadow:0 12px 30px rgba(22,18,15,.12)}
+  .tirage .ecran{width:min(240px,70vw);aspect-ratio:1;display:grid;place-items:center;border-radius:14px;background:#f1eee7;overflow:hidden}
+  .tirage .ecran img{width:100%;height:100%;object-fit:contain}
+  .tirage .ecran span{font:400 90px/1 var(--noir);color:var(--orange)}
+  .tirage h3{margin:0;font:400 24px/1.15 var(--noir);letter-spacing:.03em}
+  .tirage p{margin:0;max-width:34em;font-size:15px;color:var(--gris)}
+  .tirage .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .tirage .bouton{min-height:44px;display:inline-flex;align-items:center}
+  .tirage #tirage-lien a.bouton{background:#157a3a;box-shadow:0 8px 20px rgba(21,122,58,.28)}
   .cote{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .cote li{background:var(--papier);box-shadow:inset 0 0 0 3px var(--encre);padding:14px;border-radius:14px}
   .cote h3{margin:0 0 4px;font:400 18px/1.15 var(--noir);text-transform:uppercase}
@@ -50,7 +61,7 @@
   .cote li{overflow:hidden}
   .cote a.bouton{clear:both}
   .cote p{margin:0 0 10px;font-size:14px;color:var(--gris)}
-  .cote a.bouton{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:#157a3a;color:#fff;text-decoration:none;font-weight:700}
+  .cote a.bouton{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:#157a3a;color:#fff;text-decoration:none;font-weight:700;box-shadow:0 8px 20px rgba(21,122,58,.28)}
   .cote .bientot{font-family:var(--mono);font-size:12px;text-transform:uppercase}
   .blocs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
   .bloc{display:flex;flex-direction:column;gap:6px;min-height:118px;padding:12px;background:var(--papier);color:var(--encre);text-decoration:none;box-shadow:inset 0 0 0 3px var(--encre);position:relative}
@@ -299,6 +310,53 @@
     body[data-vue="accueil"] main .une .date{font-size:10.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     body[data-vue="accueil"] main .une a.bouton{margin-top:6px;padding:7px 12px;min-height:36px;font-size:10.5px}
   }
+  /* ===== ORDINATEUR : page large, précommandes en affiches dès l'ouverture ===== */
+  @media(min-width:960px){
+    header,main,footer{max-width:1180px;padding-inline:28px}
+    header{padding-block:22px 0}
+    h1{font-size:56px;white-space:nowrap}
+    header p{max-width:none;margin-top:6px}
+    .blocs{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
+    .blocs .bloc-cote{grid-column:auto}
+    .bloc{min-height:104px;padding:14px;gap:6px;border-radius:18px}
+    .bloc b{font-size:16px}
+    body[data-vue="accueil"] main>.liste-pre .titre-section{margin-top:28px}
+    #liste-precommandes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+    #liste-precommandes>.sb{flex-direction:column;align-items:stretch;gap:10px;padding:14px;border:1px solid rgba(22,18,15,.12);border-radius:20px;background:#fff;box-shadow:0 10px 26px rgba(22,18,15,.09);text-align:center;transition:transform .2s,box-shadow .2s}
+    #liste-precommandes>.sb:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(22,18,15,.16)}
+    #liste-precommandes .vig{order:-1;width:100%;height:auto;aspect-ratio:1;border:0;border-radius:12px}
+    #liste-precommandes .jour{width:auto;display:flex;justify-content:center;align-items:baseline;gap:6px}
+    #liste-precommandes .txt{flex:1}
+    #liste-precommandes a.bouton{max-width:none;font-size:13px;letter-spacing:0;text-transform:none;white-space:nowrap;padding:8px 6px;min-height:44px;display:flex;align-items:center;justify-content:center}
+    #liste-precommandes a.bouton::after{content:none}
+    #liste .mois-bloc::details-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
+    .filtres{max-width:460px}
+    .selection-daron{grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:16px}
+    .carte-daron{padding:14px;align-items:center;text-align:center;background:#fff}
+    .carte-daron .visuel-daron,.carte-daron img{height:182px}
+    .carte-daron a.bouton{width:100%;justify-content:center;min-height:44px;font-size:11.5px}
+    .cote{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+    .cote li{display:flex;flex-direction:column;padding:14px;border-radius:20px;background:#fff;box-shadow:0 10px 26px rgba(22,18,15,.09),inset 0 0 0 1px rgba(22,18,15,.12)}
+    .cote .affiche{float:none;width:100%;margin:0 0 12px;border-radius:12px}
+    .cote p{flex:1}
+    .cote a.bouton{justify-content:center;font-size:13px;letter-spacing:0;text-transform:none;padding:8px 6px}
+    .cote a.bouton::after{content:none}
+    /* Le menu reste affiché sur toutes les pages, en version compacte, avec la page ouverte en rouge. */
+    .retour{display:none}
+    body:not([data-vue="accueil"]) .blocs{display:grid;margin-top:16px}
+    body:not([data-vue="accueil"]) .bloc{min-height:56px;justify-content:center;align-items:center;text-align:center;padding:8px 10px;animation:none}
+    body:not([data-vue="accueil"]) .bloc :is(.num,.txt),body:not([data-vue="accueil"]) .bloc::after{display:none}
+    body:not([data-vue="accueil"]) .bloc b{font-size:15px}
+    body:not([data-vue="accueil"]):not([data-vue="precommandes"]) .bloc-pre{background:rgba(255,255,255,.52);box-shadow:0 10px 24px rgba(22,18,15,.12)}
+    body:not([data-vue="accueil"]):not([data-vue="precommandes"]) .bloc-pre b{color:var(--encre)}
+    body[data-vue="semaine"] .bloc[href="#semaine"],body[data-vue="calendrier"] .bloc[href="#calendrier"],body[data-vue="sous-cotes"] .bloc[href="#sous-cotes"],body[data-vue="ce-soir"] .bloc[href="#ce-soir"]{background:linear-gradient(150deg,rgba(214,44,58,.92),rgba(136,16,28,.9))}
+    body[data-vue="semaine"] .bloc[href="#semaine"] b,body[data-vue="calendrier"] .bloc[href="#calendrier"] b,body[data-vue="sous-cotes"] .bloc[href="#sous-cotes"] b,body[data-vue="ce-soir"] .bloc[href="#ce-soir"] b{color:#fff}
+    #calendrier,#sous-cotes,#ce-soir,#vu-sur-le-daron,#precommandes-vide{scroll-margin-top:400px}
+    .bon-plan-contenu.avec-image{grid-template-columns:140px minmax(0,1fr)}
+    .bon-plan-contenu img{width:140px;height:160px}
+    #bons-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  }
+  @media(min-width:960px) and (max-width:1179px){#liste-precommandes{grid-template-columns:repeat(4,minmax(0,1fr))}.cote{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <noscript><style>.filtres{display:none}</style></noscript>
 <link rel="alternate" type="application/rss+xml" title="Alertes steelbook" href="feed.xml">
@@ -315,19 +373,19 @@
 <div class="bandeau"><span><b>4K ULTRA HD</b> + BLU-RAY</span><span>Sorties France</span></div>
 <div class="pellicule" aria-hidden="true"></div>
 <header>
-  <h1>Radar Steelbook</h1>
-  <p>Les sorties Steelbook 4K en France, les précommandes et les bons plans ciné du Daron.</p>
+  <h1><a href="#accueil">Daron Steelbook</a></h1>
+  <p>Les sorties Steelbook 4K en France, les précommandes et les films sous-cotés du Daron.</p>
   <nav class="blocs" aria-label="Accès rapides">
     <a class="bloc bloc-pre" id="bloc-precommandes" href="#precommandes"><span class="num">01</span><b>Précommandes</b><span class="txt">Les précommandes ouvertes</span></a>
     <a class="bloc" href="#semaine"><span class="num">02</span><b>Sorties de la semaine</b><span class="txt">Les steelbooks 4K de la semaine</span></a>
     <a class="bloc" href="#calendrier"><span class="num">03</span><b>Calendrier</b><span class="txt">Toutes les dates de sortie</span></a>
-    <a class="bloc" href="#bons-plans"><span class="num">04</span><b>Bon plan du Daron</b><span class="txt">La sélection du Daron</span></a>
-    <a class="bloc bloc-cote" href="#sous-cotes"><span class="num">05</span><b>5 films sous-cotés</b><span class="txt">La sélection de la vidéo du vendredi</span></a>
+    <a class="bloc" href="#sous-cotes"><span class="num">04</span><b>Films sous-cotés</b><span class="txt">5 pépites à (re)découvrir</span></a>
+    <a class="bloc bloc-cote" href="#ce-soir"><span class="num">05</span><b>Ce soir, on regarde quoi ?</b><span class="txt">Le Daron choisit pour toi</span></a>
   </nav>
   <a class="retour" href="#accueil" hidden>← Accueil</a>
   <script>
     (function(){
-      var VUES={precommandes:"precommandes",alertes:"precommandes","alertes-precommandes":"precommandes",semaine:"semaine","vu-sur-le-daron":"semaine",calendrier:"calendrier","bons-plans":"bons-plans","bons-plans-titre":"bons-plans","archives-bons-plans":"bons-plans","sous-cotes":"sous-cotes"};
+      var VUES={precommandes:"precommandes",alertes:"precommandes","alertes-precommandes":"precommandes",semaine:"semaine","vu-sur-le-daron":"semaine",calendrier:"calendrier","bons-plans":"bons-plans","bons-plans-titre":"bons-plans","archives-bons-plans":"bons-plans","sous-cotes":"sous-cotes","ce-soir":"ce-soir"};
       function vue(){var h=decodeURIComponent((location.hash||"").slice(1));return VUES[h]||"accueil";}
       function appliquer(top){
         var v=vue();document.body.setAttribute("data-vue",v);
@@ -659,6 +717,22 @@
     </ol>
   </section>
 
+  <!-- CE-SOIR : tirage au sort parmi les steelbooks déjà sortis du catalogue (hors rupture) et les films sous-cotés. Rien à mettre à jour à la main. -->
+  <section id="ce-soir" data-page="ce-soir" data-amazon-placement="ce_soir" aria-labelledby="titre-soir">
+    <div class="rubrique">
+      <h2 id="titre-soir">Ce soir, on regarde quoi ?</h2>
+      <span class="affiliation">Liens affiliés Amazon</span>
+    </div>
+    <div class="tirage" id="tirage">
+      <div class="ecran" id="tirage-ecran"><span aria-hidden="true">?</span></div>
+      <div aria-live="polite">
+        <h3 id="tirage-titre">Tu ne sais pas quoi mettre ?</h3>
+        <p id="tirage-texte">Appuie, le Daron choisit ton film de la soirée.</p>
+      </div>
+      <div class="actions"><span id="tirage-lien"></span><button type="button" class="bouton" id="tirage-bouton">Choisis pour moi</button></div>
+    </div>
+  </section>
+
   <div class="titre-section" data-page="commun">Cadeau gratuit</div>
   <section class="pdf" data-page="commun">
     <div class="ico">100<small>FILMS</small></div>
@@ -885,6 +959,53 @@ document.addEventListener("click", (event) => {
     placement: lien.closest("[data-amazon-placement]")?.dataset.amazonPlacement ?? (lien.closest(".une") ? "precommandes" : "autre")
   });
 });
+
+/* Ce soir, on regarde quoi ? */
+{
+  const bouton = document.getElementById("tirage-bouton"), ecran = document.getElementById("tirage-ecran");
+  const titre = document.getElementById("tirage-titre"), texte = document.getElementById("tirage-texte"), zoneLien = document.getElementById("tirage-lien");
+  let dernier = "";
+  function choix() {
+    const sortis = STEELBOOKS
+      .filter(s => s.date && s.date <= aujourdhui && s.image && !s.stock_amazon && s.distribution !== "fnac_exclusif" && /\/dp\//.test(s.lien || ""))
+      .map(s => ({ id: s.id, titre: s.titre, image: s.image, lien: s.lien, texte: /sortie en France/.test(s.description || "") ? "" : s.description || "" }));
+    const sousCotes = [...document.querySelectorAll("#sous-cotes li")].map(li => ({
+      id: li.dataset.film, titre: li.querySelector("h3").textContent, image: li.querySelector("img").src,
+      lien: li.querySelector("a.bouton").href, texte: li.querySelector("p").textContent }));
+    return [...sortis, ...sousCotes];
+  }
+  function montrer(film) {
+    const image = document.createElement("img");
+    image.src = film.image; image.alt = "";
+    ecran.replaceChildren(image);
+  }
+  bouton.addEventListener("click", () => {
+    const films = choix().filter(f => f.id !== dernier);
+    if (!films.length) return;
+    const elu = films[Math.floor(Math.random() * films.length)];
+    dernier = elu.id;
+    bouton.disabled = true;
+    zoneLien.replaceChildren();
+    titre.textContent = "Le Daron réfléchit…";
+    texte.textContent = "";
+    const fin = () => {
+      montrer(elu);
+      titre.textContent = elu.titre;
+      texte.textContent = elu.texte;
+      const lien = boutonAmazon(elu.lien, elu.titre);
+      lien.dataset.id = elu.id;
+      zoneLien.replaceChildren(lien);
+      bouton.textContent = "Un autre";
+      bouton.disabled = false;
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return fin();
+    let tours = 0;
+    const defile = setInterval(() => {
+      if (++tours > 11) { clearInterval(defile); fin(); }
+      else montrer(films[Math.floor(Math.random() * films.length)]);
+    }, 110);
+  });
+}
 
 chargerSteelbooks();
 window.addEventListener("pageshow", event => { if (event.persisted) chargerSteelbooks(); });
